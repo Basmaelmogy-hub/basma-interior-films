@@ -126,12 +126,12 @@ let lastF = null;
 function openBox(i) {
   const f = films[i]; lastF = document.activeElement;
   bc.textContent = f.client; bt.textContent = f.room; bv.src = f.src; bv.poster = f.poster;
-  box.classList.add("is-open"); box.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden";
+  box.classList.add("is-open"); box.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; document.body.classList.add("lb-open");
   bv.play().catch(() => {}); bx.focus();
 }
 function closeBox() {
   box.classList.remove("is-open"); box.setAttribute("aria-hidden", "true"); bv.pause(); bv.removeAttribute("src");
-  document.body.style.overflow = ""; if (lastF) lastF.focus();
+  document.body.style.overflow = ""; document.body.classList.remove("lb-open"); if (lastF) lastF.focus();
 }
 bx.addEventListener("click", closeBox);
 box.addEventListener("click", (e) => { if (e.target === box) closeBox(); });
@@ -184,8 +184,8 @@ if (fine && !reduced) $$(".btn").forEach((b) => {
 
 /* ---------- intro (pinned lines) ---------- */
 const intro = $("#intro2"), lines = $$(".line", intro), dropsEl = $("#drops");
-const drops = [];
-for (let i = 0; i < 34; i++) {
+const drops = [], coarse0 = !fine;
+for (let i = 0; i < (coarse0 ? 14 : 34); i++) {
   const b = document.createElement("b"), s = 8 + Math.random() * 46;
   b.style.cssText = `width:${s}px;height:${s}px;left:${Math.random() * 100}%;top:${Math.random() * 100}%;opacity:${.35 + Math.random() * .5}`;
   dropsEl.appendChild(b); drops.push({ b, d: .2 + Math.random() * 1.2 });
@@ -196,6 +196,41 @@ const bar = $("#bar"), burger = $("#burger");
 burger.addEventListener("click", () => { const o = bar.classList.toggle("is-open"); burger.setAttribute("aria-expanded", String(o)); });
 $$(".bar__nav a,.bar__contact").forEach((a) => a.addEventListener("click", () => { bar.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); }));
 
+/* ---------- inertia scroll (lerp, wheel only; touch stays native) ---------- */
+const coarse = !fine;
+if (fine && !reduced) {
+  document.documentElement.style.scrollBehavior = "auto";
+  let target = scrollY, cur = scrollY, raf = 0, last = 0, mine = false;
+  const max = () => document.documentElement.scrollHeight - innerHeight;
+  const clamp = (v) => Math.max(0, Math.min(max(), v));
+  const tick = (t) => {
+    const dt = Math.min(50, t - (last || t)); last = t;
+    const k = 1 - Math.pow(1 - 0.1, dt / 16.67);
+    cur += (target - cur) * k;
+    if (Math.abs(target - cur) < 0.4) { cur = target; raf = 0; last = 0; }
+    mine = true; scrollTo(0, cur); mine = false;
+    if (raf) raf = requestAnimationFrame(tick);
+  };
+  const go = () => { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } };
+  addEventListener("wheel", (e) => {
+    if (e.ctrlKey || document.body.classList.contains("lb-open") || document.body.classList.contains("is-loading") || e.target.closest("video[controls]")) return;
+    e.preventDefault();
+    if (!raf) { cur = target = scrollY; }
+    const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+    target = clamp(target + dy);
+    go();
+  }, { passive: false });
+  addEventListener("scroll", () => { if (!mine && !raf) { cur = target = scrollY; } }, { passive: true });
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const id = a.getAttribute("href").slice(1), el = id && document.getElementById(id);
+    if (!el && id) return;
+    e.preventDefault();
+    target = clamp(el ? el.getBoundingClientRect().top + scrollY - (id === "top" ? 0 : 44) : 0);
+    cur = scrollY; go();
+  });
+}
+
 /* ---------- scroll loop ---------- */
 const heroBg = $(".hero__bg"), heroWord = $(".hero__word"), giant = $("#svcGiant"), badge = $("#badge"), track = $(".ticker__track"), footWord = $(".foot__word");
 let ticking = false;
@@ -203,7 +238,7 @@ function frame() {
   ticking = false;
   const y = scrollY, vh = innerHeight;
   badge.classList.toggle("is-on", y > vh * .7);
-  if (!reduced && y < vh * 1.2) {
+  if (!reduced && fine && y < vh * 1.2) {
     heroBg.style.transform = `scale(${1.05 + y / vh * .08}) translateY(${y * .12}px)`;
     heroWord.style.transform = `translateY(calc(-52% + ${y * -.18}px))`;
   }
@@ -220,11 +255,11 @@ function frame() {
       else if (loc < .22) { const t = loc / .22; o = t; ty = 80 * (1 - t); bl = 14 * (1 - t); }
       else if (loc < .82 || i === lines.length - 1) { o = 1; ty = 0; bl = 0; }
       else { const t = (loc - .82) / .18; o = 1 - t; ty = -80 * t; bl = 14 * t; }
-      l.style.opacity = o; l.style.transform = `translateY(${ty}px)`; l.style.filter = `blur(${bl}px)`;
+      l.style.opacity = o; l.style.transform = `translateY(${ty}px)`; if (fine) l.style.filter = bl > .3 ? `blur(${bl.toFixed(1)}px)` : "none";
     });
     drops.forEach(({ b, d }) => (b.style.transform = `translateY(${-p * 900 * d}px)`));
     const gr = giant.getBoundingClientRect(), gp = Math.min(1, Math.max(0, 1 - gr.top / vh));
-    giant.style.transform = `scale(${1.18 - gp * .18})`; giant.style.filter = `blur(${(1 - gp) * 14}px)`;
+    giant.style.transform = `scale(${1.18 - gp * .18})`; if (fine) giant.style.filter = gp < .97 ? `blur(${((1 - gp) * 14).toFixed(1)}px)` : "none";
     const fr = footWord.getBoundingClientRect(); footWord.style.transform = `translateY(${Math.max(0, Math.min(1, (fr.top - vh * .5) / (vh * .5))) * 40 + 8}%)`;
   }
 }
