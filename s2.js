@@ -15,6 +15,17 @@ const films = [
   { client: "Magda", room: "Terrace & landscape", poster: "f9.jpg", src: "f9.mp4" }
 ];
 
+
+/* some films open with a contact-sheet montage: start them after it */
+const skipTo = { "f2.mp4": 4, "f4.mp4": 4 };
+function trimVideo(v) {
+  const k = Object.keys(skipTo).find((n) => (v.getAttribute("src") || v.currentSrc || "").endsWith(n));
+  if (!k) return;
+  const t = skipTo[k];
+  const fix = () => { if (v.currentTime < t) v.currentTime = t; };
+  v.addEventListener("loadedmetadata", fix); v.addEventListener("timeupdate", fix); v.addEventListener("play", fix);
+}
+
 /* ---------- loader ---------- */
 const loader = document.createElement("div");
 loader.className = "loader";
@@ -127,6 +138,9 @@ box.addEventListener("click", (e) => { if (e.target === box) closeBox(); });
 addEventListener("keydown", (e) => { if (e.key === "Escape" && box.classList.contains("is-open")) closeBox(); });
 $$("[data-open]").forEach((b) => b.addEventListener("click", () => openBox(+b.dataset.open)));
 $$(".feat").forEach((f) => f.addEventListener("click", (e) => { if (!e.target.closest("button")) openBox(+f.dataset.i); }));
+
+$$("video").forEach((v) => { if (v.id !== "lightboxVideo") trimVideo(v); });
+bv.addEventListener("loadedmetadata", () => { if (/f[24]\.mp4$/.test(bv.getAttribute("src") || "") && bv.currentTime < 4) bv.currentTime = 4; });
 
 /* ---------- clock, counters ---------- */
 const clock = $("#clock");
