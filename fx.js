@@ -9,8 +9,11 @@
   const sp = (delay, duration, bounce = .2) => ({ delay, duration, bounce, type: "spring" });
   const heavy = (delay) => ({ delay, type: "spring", stiffness: 100, mass: .3, damping: 27 });
   const REST = { opacity: 1, x: 0, y: 0, scale: 1 };
-  const put = (el, f) => M.animate(el, f, { duration: 0 });
-  const play = (el, f, tr) => { if (!el) return; put(el, f); return M.animate(el, REST, tr); };
+  const hold = (el, f) => { const o = f.opacity, x = f.x || 0, y = f.y || 0, sc = f.scale == null ? 1 : f.scale; if (o != null) el.style.opacity = o; if (x || y || sc !== 1) el.style.transform = "translate(" + x + "px," + y + "px) scale(" + sc + ")"; };
+  const kf = (f) => { const k = {}; for (const p in f) k[p] = [f[p], REST[p]]; return k; };
+  const put = hold;
+  const run = (el, f, tr) => M.animate(el, kf(f), tr);
+  const play = (el, f, tr) => { if (!el) return; hold(el, f); return run(el, f, tr); };
   const OP = .001;
 
   /* ---- page-load choreography (same ids/timings as the reference hero) ---- */
@@ -29,7 +32,7 @@
 
   /* ---- scroll reveals (once, when ~20% in view) ---- */
   const jobs = [];
-  const add = (sel, from, tr, after) => $$(sel).forEach((el, i) => { put(el, from); el.classList.add("fxr"); jobs.push([el, tr(i, el), after]); });
+  const add = (sel, from, tr, after) => $$(sel).forEach((el, i) => { put(el, from); el.classList.add("fxr"); jobs.push([el, tr(i, el), from]); });
   add(".mono.spaced", { opacity: OP, scale: 1.14 }, () => tw(0, .5, E.sec));
   add(".proof__title,.proc__title,.why__title,.book__title,.studio__title,.more__head h2,.proc__big h3", { opacity: OP, y: 140 }, () => heavy(.3));
   add(".proof__lede,.proc__lede,.book__lede,.more__intro,.proc__big p,.studio__body p,.case__txt", { opacity: OP, y: 140 }, () => heavy(.5));
@@ -38,7 +41,7 @@
   add(".card,.bc,.step,.row,.book__list li,.studio__facts li", { opacity: OP, y: 40 }, (i, el) => sp(.2 + (([...el.parentElement.children].indexOf(el)) % 3) * .1, 1));
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return; io.unobserve(e.target);
-    const j = jobs.find((x) => x[0] === e.target); if (j) M.animate(j[0], REST, j[1]);
+    const j = jobs.find((x) => x[0] === e.target); if (j) run(j[0], j[2], j[1]);
   }), { threshold: .2 });
   jobs.forEach(([el]) => io.observe(el));
 })();
