@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Basma Elmogy — Interior Films & Motion Design</title>
+<meta name="description" content="Cinematic films for interiors, landscape and design brands by Basma Elmogy, motion designer in Egypt." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#top" aria-label="Basma Elmogy — home">
+    <img src="logo.png" alt="Basma Elmogy" />
+  </a>
+  <nav class="nav__links" id="navLinks">
+    <a href="#films">Films</a>
+    <a href="#services">Services</a>
+    <a href="#studio">Studio</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn btn--sm btn--ghost nav__cta" href="#contact">Start a project</a>
+  <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <p class="label" data-reveal>Motion designer · Interiors · Egypt</p>
+        <h1 class="hero__title">
+          <span data-reveal>Interiors</span>
+          <span class="hero__title-line" data-reveal>in <em>motion</em></span>
+        </h1>
+        <p class="hero__lede" data-reveal>
+          Cinematic films for interiors, landscape and design brands — rooms, light and materials
+          turned into something you can feel before you stand in it.
+        </p>
+        <div class="hero__actions" data-reveal>
+          <a class="btn btn--solid" href="#films">See the films</a>
+          <a class="btn btn--ghost" href="#contact">Start a project</a>
+        </div>
+        <dl class="hero__meta" data-reveal>
+          <div><dt>Studio</dt><dd>Cairo · working worldwide</dd></div>
+          <div><dt>Focus</dt><dd>Interior films, landscape, brand</dd></div>
+          <div><dt>Reel</dt><dd>2024 — 2026</dd></div>
+        </dl>
+      </div>
+
+      <figure class="hero__film" data-reveal>
+        <video class="hero__video" id="heroVideo" src="f2.mp4" poster="hero.jpg" autoplay muted loop playsinline preload="auto"></video>
+        <figcaption>
+          <span class="mono">Showreel</span>
+          <span class="mono mono--muted">Dining · interior film</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <ul class="stats" data-reveal>
+      <li><span class="stats__num">65<span>+</span></span><span class="stats__cap">Films delivered</span></li>
+      <li><span class="stats__num">6</span><span class="stats__cap">Client projects</span></li>
+      <li><span class="stats__num">5<span>+</span></span><span class="stats__cap">Years in motion</span></li>
+      <li><span class="stats__num">1</span><span class="stats__cap">Person, start to finish</span></li>
+    </ul>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Interior films</span><span class="dot">✦</span><span>Landscape</span><span class="dot">✦</span>
+      <span>Hospitality</span><span class="dot">✦</span><span>Brand films</span><span class="dot">✦</span>
+      <span>Medical motion</span><span class="dot">✦</span>
+      <span>Interior films</span><span class="dot">✦</span><span>Landscape</span><span class="dot">✦</span>
+      <span>Hospitality</span><span class="dot">✦</span><span>Brand films</span><span class="dot">✦</span>
+      <span>Medical motion</span><span class="dot">✦</span>
+    </div>
+  </div>
+
+  <!-- FILMS -->
+  <section class="section films" id="films">
+    <div class="section__head">
+      <p class="label" data-reveal>// 01 — Selected films</p>
+      <h2 class="section__title" data-reveal>Rooms, before<br>you stand in them</h2>
+      <p class="section__intro" data-reveal>
+        A short cut from recent projects. Each film is built from the design itself: the layout,
+        the materials, the way the light lands at the end of the day.
+      </p>
+    </div>
+
+    <div class="grid" id="filmGrid"></div>
+
+    <div class="archive" data-reveal>
+      <p><span class="mono">65+ films in the archive</span> — restaurants, majlis, bedrooms, terraces, brand films.</p>
+      <a class="btn btn--solid" href="https://wa.me/201062536391?text=Hi%20Basma%2C%20can%20I%20see%20the%20full%20reel%3F" target="_blank" rel="noopener">Ask for the full reel</a>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section services" id="services">
+    <div class="section__head">
+      <p class="label" data-reveal>// 02 — Services</p>
+      <h2 class="section__title" data-reveal>What I make</h2>
+    </div>
+    <ol class="service-list">
+      <li data-reveal>
+        <span class="mono">01</span>
+        <h3>Interior design films</h3>
+        <p>Room-by-room films that let a client walk a finished space before handover — and let a studio show work that photographs badly.</p>
+        <ul class="tags"><li>Walkthroughs</li><li>Material studies</li><li>Furniture films</li></ul>
+      </li>
+      <li data-reveal>
+        <span class="mono">02</span>
+        <h3>Landscape &amp; outdoor</h3>
+        <p>Gardens, terraces and facades, treated as slow cinema: water, greenery, evening light, no slideshow pacing.</p>
+        <ul class="tags"><li>Terraces</li><li>Gardens</li><li>Facades</li></ul>
+      </li>
+      <li data-reveal>
+        <span class="mono">03</span>
+        <h3>Brand films for design studios</h3>
+        <p>Identity films that give a studio or a real-estate brand a voice past the render — for launches, pitches and social.</p>
+        <ul class="tags"><li>Identity films</li><li>Launches</li><li>Reels</li></ul>
+      </li>
+      <li data-reveal>
+        <span class="mono">04</span>
+        <h3>Medical motion design</h3>
+        <p>The other half of my work: complex clinical cases turned into clear animation for doctors, clinics and patient education.</p>
+        <ul class="tags"><li>Case animation</li><li>Anatomy</li><li>Explainers</li></ul>
+      </li>
+    </ol>
+  </section>
+
+  <!-- STUDIO -->
+  <section class="section studio" id="studio">
+    <div class="studio__grid">
+      <div>
+        <p class="label" data-reveal>// 03 — Studio</p>
+        <h2 class="section__title" data-reveal>One designer,<br>one pair of eyes</h2>
+      </div>
+      <div class="studio__body">
+        <p data-reveal>
+          I'm Basma Elmogy, a motion designer based in Egypt. I work with interior designers,
+          architects and brands to turn finished spaces into films people respond to — and in a
+          separate lane, I animate medical cases for doctors.
+        </p>
+        <p data-reveal>
+          Nothing gets handed to a junior halfway through. I storyboard it, light it, animate it and
+          cut it, so the room you designed is still the room on screen.
+        </p>
+        <ul class="facts" data-reveal>
+          <li><span class="mono">Based</span> Egypt · remote worldwide</li>
+          <li><span class="mono">Tools</span> 3D render, motion, edit, grade</li>
+          <li><span class="mono">Clients</span> Interior studios, real estate, clinics</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section process">
+    <p class="label" data-reveal>// 04 — Process</p>
+    <h2 class="section__title" data-reveal>How it goes</h2>
+    <ol class="steps">
+      <li data-reveal><span class="mono">01</span><h3>Brief &amp; space study</h3><p>I read the drawings, renders and mood before a single frame is set.</p></li>
+      <li data-reveal><span class="mono">02</span><h3>Storyboard &amp; camera</h3><p>Shot list, pacing and the two or three moments the film is built around.</p></li>
+      <li data-reveal><span class="mono">03</span><h3>Render, animate, edit</h3><p>Cameras move, light shifts, materials settle — then the cut and the grade.</p></li>
+      <li data-reveal><span class="mono">04</span><h3>Delivery &amp; revisions</h3><p>Vertical and wide cuts, social versions, and revisions until it is right.</p></li>
+    </ol>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <p class="label" data-reveal>// 05 — Contact</p>
+    <h2 class="contact__title" data-reveal>Let's make your<br>space <em>move</em></h2>
+    <p class="contact__lede" data-reveal>Send the drawings, the renders, or just an idea. I'll tell you what the film could be.</p>
+    <div class="contact__actions" data-reveal>
+      <a class="btn btn--solid" href="https://wa.me/201062536391" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn--ghost" href="https://www.basmaelmogy.com/contact-us" target="_blank" rel="noopener">Book a call</a>
+      <a class="btn btn--ghost" href="https://www.behance.net/Basmaelmogy" target="_blank" rel="noopener">Behance</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <img src="logo.png" alt="Basma Elmogy" class="footer__logo" />
+    <nav class="footer__nav">
+      <a href="#films">Films</a><a href="#services">Services</a><a href="#studio">Studio</a><a href="#contact">Contact</a>
+    </nav>
+    <p class="mono mono--muted">© 2026 Basma Elmogy</p>
+  </footer>
+</main>
+
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Film">
+  <button class="lightbox__close" id="lightboxClose" aria-label="Close">Close</button>
+  <div class="lightbox__inner">
+    <video id="lightboxVideo" controls playsinline preload="metadata"></video>
+    <div class="lightbox__meta">
+      <span class="mono" id="lightboxClient"></span>
+      <span class="mono mono--muted" id="lightboxTitle"></span>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
