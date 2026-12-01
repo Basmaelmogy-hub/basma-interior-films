@@ -35,7 +35,7 @@ function start() {
   if (started) return; started = true;
   loader.classList.add("is-done");
   document.body.classList.remove("is-loading");
-  setTimeout(() => { document.body.classList.add("words-in"); loader.remove(); window.dispatchEvent(new Event("scroll")); }, 500);
+  setTimeout(() => { document.body.classList.add("words-in"); loader.remove(); window.dispatchEvent(new Event("scroll")); if (location.hash.length > 1) { const t = document.getElementById(location.hash.slice(1)); if (t) scrollTo(0, t.getBoundingClientRect().top + scrollY - 44); } }, 500);
 }
 if (reduced) document.body.classList.add("words-in");
 else {
