@@ -1,6 +1,6 @@
-:root{--bg:#f2f2f2;--ink:#141414;--dark:#0d0d0f;--acc:#a97bf2;--gold:#e8d3a3;--grey:#797d82;--line:rgba(20,20,20,.16);--pad:clamp(16px,2.4vw,32px);--ease:cubic-bezier(.22,.61,.36,1)}
+:root{--bg:#f2f2f2;--ink:#141414;--dark:#0d0d0f;--acc:#a97bf2;--gold:#e8d3a3;--grey:#797d82;--line:rgba(20,20,20,.16);--pad:clamp(16px,2.4vw,32px);--ease:cubic-bezier(.68,0,.16,.97)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+
 body{background:var(--bg);color:var(--ink);font-family:"Figtree",system-ui,sans-serif;font-size:16px;line-height:1.4;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body.is-loading{overflow:hidden}
 img,video{display:block;max-width:100%}
@@ -49,7 +49,7 @@ a:hover>.roll>span,.btn:hover .roll>span,button:hover>.roll>span{transform:trans
 .hero__count{position:absolute;top:86px;right:var(--pad);display:flex;align-items:flex-start;gap:14px;text-align:right}
 .hero__count b{font-size:clamp(38px,5vw,64px);font-weight:500;letter-spacing:-.06em;color:var(--gold);line-height:1}
 .hero__count span{text-align:left;color:#d6d6d6;margin-top:6px}
-.hero__word{position:absolute;left:calc(var(--pad) + 60px);right:var(--pad);top:50%;transform:translateY(-52%);font-size:clamp(60px,12.4vw,200px);font-weight:700;letter-spacing:-.07em;line-height:.95;color:var(--gold);white-space:nowrap;text-shadow:0 8px 60px rgba(0,0,0,.35)}
+.hero__word{position:absolute;left:calc(var(--pad) + 60px);right:var(--pad);top:50%;translate:0 -52%;font-size:clamp(60px,12.4vw,200px);font-weight:700;letter-spacing:-.07em;line-height:.95;color:var(--gold);white-space:nowrap;text-shadow:0 8px 60px rgba(0,0,0,.35)}
 .hero__word i{font-style:normal;color:#fff;margin:0 .02em}
 .hero__foot{position:absolute;left:calc(var(--pad) + 90px);bottom:34px;display:grid;gap:14px;max-width:420px}
 .hero__foot p{color:#e6e6e6;letter-spacing:-.04em;line-height:1.4}
@@ -318,3 +318,8 @@ a:hover>.roll>span,.btn:hover .roll>span,button:hover>.roll>span{transform:trans
 @media (max-width:900px){.book{grid-template-columns:1fr;min-height:0;align-items:start;padding-top:100px}.book__title{font-size:clamp(46px,15vw,96px)}.book__list a{padding:18px 2px}}
 
 html,body{max-width:100%;overflow-x:clip}
+
+/* reference-matched motion (see fx.js) */
+.card.fxr{transition:transform .5s var(--ease)}.card.fxr.tilting{transition:transform .12s linear}
+.bc.fxr,.step.fxr,.row.fxr{transition:none}
+.fxr{opacity:1}

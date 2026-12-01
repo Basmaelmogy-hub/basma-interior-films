@@ -26,28 +26,9 @@ function trimVideo(v) {
   v.addEventListener("loadedmetadata", fix); v.addEventListener("timeupdate", fix); v.addEventListener("play", fix);
 }
 
-/* ---------- loader ---------- */
-const loader = document.createElement("div");
-loader.className = "loader";
-loader.innerHTML = '<b>00</b><span class="mono">Basma Elmogy · interior films</span><i></i>';
-let started = false;
-function start() {
-  if (started) return; started = true;
-  loader.classList.add("is-done");
-  document.body.classList.remove("is-loading");
-  setTimeout(() => { document.body.classList.add("words-in"); loader.remove(); window.dispatchEvent(new Event("scroll")); if (location.hash.length > 1) { const t = document.getElementById(location.hash.slice(1)); if (t) scrollTo(0, t.getBoundingClientRect().top + scrollY - 44); } }, 500);
-}
-if (reduced) document.body.classList.add("words-in");
-else {
-  document.body.prepend(loader); document.body.classList.add("is-loading");
-  const n = $("b", loader), bar = $("i", loader), t0 = performance.now();
-  (function tick(now) {
-    const v = Math.max(0, Math.min(100, Math.round((now - t0) / 1100 * 100)));
-    n.textContent = String(v).padStart(2, "0"); bar.style.width = v + "%";
-    v < 100 ? requestAnimationFrame(tick) : setTimeout(start, 150);
-  })(t0);
-  setTimeout(start, 3500);
-}
+/* ---------- start (no loader: the reference starts its choreography at load) ---------- */
+document.body.classList.add("words-in");
+requestAnimationFrame(() => { window.dispatchEvent(new Event("scroll")); if (location.hash.length > 1) { const t = document.getElementById(location.hash.slice(1)); if (t) scrollTo(0, t.getBoundingClientRect().top + scrollY - 44); } });
 
 /* ---------- text helpers ---------- */
 function splitWords(el, base = 0) {
@@ -82,10 +63,9 @@ function blurWords(el) {
   });
   walk(el); return out;
 }
-$$(".hero__lead").forEach((e) => splitWords(e, 2));
-$$(".proof__title,.proc__title,.why__title,.book__title,.row__title,.more__head h2,.feat__title").forEach((e) => splitWords(e));
-$$("[data-spell]").forEach((e) => { const t = e.textContent; e.textContent = ""; [...t].forEach((c, i) => { const s = document.createElement("span"); s.className = "ch"; s.style.setProperty("--c", i); s.textContent = c === " " ? "\u00a0" : c; e.appendChild(s); }); });
-const bw = $$(".more__intro,.book__lede,.proc__big p,.proc__lede,.proof__lede,.case__txt").map((el) => ({ el, words: blurWords(el) }));
+
+
+const bw = [];
 
 /* rolling text */
 $$(".bar__nav a,.bar__contact,.btn,.foot nav a,.lightbox__close").forEach((a) => {
@@ -196,38 +176,41 @@ const bar = $("#bar"), burger = $("#burger");
 burger.addEventListener("click", () => { const o = bar.classList.toggle("is-open"); burger.setAttribute("aria-expanded", String(o)); });
 $$(".bar__nav a,.bar__contact").forEach((a) => a.addEventListener("click", () => { bar.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); }));
 
-/* ---------- inertia scroll (lerp, wheel only; touch stays native) ---------- */
-const coarse = !fine;
-if (fine && !reduced) {
-  document.documentElement.style.scrollBehavior = "auto";
-  let target = scrollY, cur = scrollY, raf = 0, last = 0, mine = false;
-  const max = () => document.documentElement.scrollHeight - innerHeight;
+/* ---------- smooth scroll: Lenis settings read from the reference bundle ----------
+   duration 1.4s (intensity 14 / 10), easing t => min(1, 1.001 - 2^(-10t)), wheelMultiplier 1,
+   smoothWheel on, touch stays native (syncTouch false), anchors on. Each wheel tick restarts the
+   animation from the current animated value toward the accumulated target, as Lenis does. */
+if (!reduced) {
+  const html = document.documentElement;
+  html.style.scrollBehavior = "auto";
+  const DUR = 1400, ease = (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t));
+  const max = () => Math.max(0, html.scrollHeight - innerHeight);
   const clamp = (v) => Math.max(0, Math.min(max(), v));
-  const tick = (t) => {
-    const dt = Math.min(50, t - (last || t)); last = t;
-    const k = 1 - Math.pow(1 - 0.1, dt / 16.67);
-    cur += (target - cur) * k;
-    if (Math.abs(target - cur) < 0.4) { cur = target; raf = 0; last = 0; }
+  let cur = scrollY, target = scrollY, from = scrollY, t0 = 0, raf = 0, mine = false;
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / DUR);
+    cur = p >= 1 ? target : from + (target - from) * ease(p);
     mine = true; scrollTo(0, cur); mine = false;
-    if (raf) raf = requestAnimationFrame(tick);
+    raf = p < 1 ? requestAnimationFrame(step) : 0;
   };
-  const go = () => { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } };
+  const run = (to) => { target = clamp(to); from = cur; t0 = performance.now(); if (!raf) raf = requestAnimationFrame(step); };
   addEventListener("wheel", (e) => {
-    if (e.ctrlKey || document.body.classList.contains("lb-open") || document.body.classList.contains("is-loading") || (e.target.closest && e.target.closest("video[controls]"))) return;
+    if (e.ctrlKey || e.defaultPrevented || document.body.classList.contains("lb-open")) return;
+    if (e.target.closest && e.target.closest("video[controls],[data-lenis-prevent]")) return;
+    const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+    if (!dy) return;
     e.preventDefault();
     if (!raf) { cur = target = scrollY; }
-    const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
-    target = clamp(target + dy);
-    go();
+    run(target + dy);
   }, { passive: false });
-  addEventListener("scroll", () => { if (!mine && !raf) { cur = target = scrollY; } }, { passive: true });
+  addEventListener("scroll", () => { if (!mine && !raf) cur = target = from = scrollY; }, { passive: true });
   document.addEventListener("click", (e) => {
-    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
     const id = a.getAttribute("href").slice(1), el = id && document.getElementById(id);
-    if (!el && id) return;
+    if (id && !el) return;
     e.preventDefault();
-    target = clamp(el ? el.getBoundingClientRect().top + scrollY - (id === "top" ? 0 : 44) : 0);
-    cur = scrollY; go();
+    if (!raf) cur = scrollY;
+    run(el ? el.getBoundingClientRect().top + scrollY - (id === "top" ? 0 : 44) : 0);
   });
 }
 
@@ -239,8 +222,8 @@ function frame() {
   const y = scrollY, vh = innerHeight;
   badge.classList.toggle("is-on", y > vh * .7);
   if (!reduced && fine && y < vh * 1.2) {
-    heroBg.style.transform = `scale(${1.05 + y / vh * .08}) translateY(${y * .12}px)`;
-    heroWord.style.transform = `translateY(calc(-52% + ${y * -.18}px))`;
+    heroBg.style.scale = String(1.05 + y / vh * .08); heroBg.style.translate = `0 ${y * .12}px`;
+    heroWord.style.translate = `0 calc(-52% + ${y * -.18}px)`;
   }
   bw.forEach(({ el, words }) => {
     const r = el.getBoundingClientRect(), p = Math.min(1, Math.max(0, (vh * 1.12 - r.top) / (vh * .45)));
