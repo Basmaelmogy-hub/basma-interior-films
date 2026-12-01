@@ -13,7 +13,7 @@ function startSite() {
   if (done) return; done = true;
   intro.classList.add("is-done");
   document.body.classList.remove("is-loading");
-  setTimeout(() => { document.body.classList.add("words-in"); intro.remove(); }, 450);
+  setTimeout(() => { document.body.classList.add("words-in"); intro.remove(); dispatchEvent(new Event("scroll")); }, 450);
 }
 if (reduced) { document.body.classList.add("words-in"); }
 else {
