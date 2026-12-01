@@ -7,209 +7,229 @@
 <meta name="description" content="Cinematic films for interiors, landscape and design brands by Basma Elmogy, motion designer in Egypt." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css" />
-<link rel="stylesheet" href="fx.css" />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="s2.css" />
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
-<div class="progress" id="progress" aria-hidden="true"></div>
 
-<header class="nav" id="nav">
-  <a class="nav__brand" href="#top" aria-label="Basma Elmogy — home">
-    <img src="logo.png" alt="Basma Elmogy" />
-  </a>
-  <nav class="nav__links" id="navLinks">
-    <a href="#films">Films</a>
-    <a href="#services">Services</a>
-    <a href="#studio">Studio</a>
-    <a href="#contact">Contact</a>
+<header class="bar" id="bar">
+  <a class="bar__logo" href="#top" aria-label="Basma Elmogy, home"><img src="logo.png" alt="Basma Elmogy" /></a>
+  <nav class="bar__nav" id="barNav">
+    <a href="#films">Films<sup>9</sup></a>
+    <a href="#why">Studio</a>
+    <a href="#services">Services<sup>4</sup></a>
   </nav>
-  <a class="btn btn--sm btn--ghost nav__cta" href="#contact">Start a project</a>
-  <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
-    <span></span><span></span>
-  </button>
+  <a class="bar__contact" href="#contact">Contact</a>
+  <button class="bar__burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
 </header>
 
 <main id="top">
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero__grid">
-      <div class="hero__copy">
-        <p class="label" data-reveal>Motion designer · Interiors · Egypt</p>
-        <h1 class="hero__title">
-          <span data-reveal>Interiors</span>
-          <span class="hero__title-line" data-reveal>in <em>motion</em></span>
-        </h1>
-        <p class="hero__lede" data-reveal>
-          Cinematic films for interiors, landscape and design brands — rooms, light and materials
-          turned into something you can feel before you stand in it.
-        </p>
-        <div class="hero__actions" data-reveal>
-          <a class="btn btn--solid" href="#films">See the films</a>
-          <a class="btn btn--ghost" href="#contact">Start a project</a>
-        </div>
-        <dl class="hero__meta" data-reveal>
-          <div><dt>Studio</dt><dd>Cairo · working worldwide</dd></div>
-          <div><dt>Focus</dt><dd>Interior films, landscape, brand</dd></div>
-          <div><dt>Reel</dt><dd>2024 — 2026</dd></div>
-        </dl>
-      </div>
-
-      <figure class="hero__film" data-reveal>
-        <video class="hero__video" id="heroVideo" src="f2.mp4" poster="hero.jpg" autoplay muted loop playsinline preload="auto"></video>
-        <figcaption>
-          <span class="mono">Showreel</span>
-          <span class="mono mono--muted">Dining · interior film</span>
-        </figcaption>
-      </figure>
-    </div>
-
-    <ul class="stats" data-reveal>
-      <li><span class="stats__num">65<span>+</span></span><span class="stats__cap">Films delivered</span></li>
-      <li><span class="stats__num">6</span><span class="stats__cap">Client projects</span></li>
-      <li><span class="stats__num">5<span>+</span></span><span class="stats__cap">Years in motion</span></li>
-      <li><span class="stats__num">1</span><span class="stats__cap">Person, start to finish</span></li>
-    </ul>
-  </section>
-
-  <!-- MARQUEE -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      <span>Interior films</span><span class="dot">✦</span><span>Landscape</span><span class="dot">✦</span>
-      <span>Hospitality</span><span class="dot">✦</span><span>Brand films</span><span class="dot">✦</span>
-      <span>Medical motion</span><span class="dot">✦</span>
-      <span>Interior films</span><span class="dot">✦</span><span>Landscape</span><span class="dot">✦</span>
-      <span>Hospitality</span><span class="dot">✦</span><span>Brand films</span><span class="dot">✦</span>
-      <span>Medical motion</span><span class="dot">✦</span>
+<!-- HERO -->
+<section class="hero" id="hero">
+  <video class="hero__bg" id="heroVideo" src="f2.mp4" poster="hero.jpg" autoplay muted loop playsinline preload="auto"></video>
+  <div class="hero__shade"></div>
+  <div class="hero__rail" aria-hidden="true"><span>// 00.01°</span><span>// 00.02°</span><span>// 00.03°</span><span>// 00.04°</span></div>
+  <p class="hero__kicker mono">let’s make spaces move</p>
+  <h1 class="hero__lead">Interior films that make a room feel lived in before anyone walks in.</h1>
+  <div class="hero__count"><b data-count="68">0</b><span class="mono">films made for<br>interior studios<br>and clients</span></div>
+  <div class="hero__word" aria-label="Basma Elmogy"><span>Basma</span><i>\</i><span>Elmogy</span></div>
+  <div class="hero__foot">
+    <p class="mono">A motion designer trusted by interior studios and private clients.<br>I turn drawings and renders into stories people remember.</p>
+    <p class="mono hero__time">My time<br><b id="clock">--:--</b><br>UTC+2 Cairo</p>
+    <div class="hero__btns">
+      <a class="btn btn--accent" href="#films">See films</a>
+      <a class="btn btn--light" href="#contact">Let’s chat</a>
     </div>
   </div>
+  <a class="reel" href="#films" data-view="PLAY" aria-label="Showreel">
+    <video src="f7.mp4" poster="f7.jpg" muted loop playsinline autoplay preload="none"></video>
+    <span class="mono">Showreel<i>\2026</i></span>
+  </a>
+  <p class="hero__award mono">Selected interior films, 2024 to 2026</p>
+</section>
 
-  <!-- FILMS -->
-  <section class="section films" id="films">
-    <div class="section__head">
-      <p class="label" data-reveal>// 01 — Selected films</p>
-      <h2 class="section__title" data-reveal>Rooms, before<br>you stand in them</h2>
-      <p class="section__intro" data-reveal>
-        A short cut from recent projects. Each film is built from the design itself: the layout,
-        the materials, the way the light lands at the end of the day.
-      </p>
+<!-- INTRO (pinned lines) -->
+<section class="intro2" id="intro2">
+  <div class="intro2__stick">
+    <div class="drops" id="drops" aria-hidden="true"></div>
+    <h2 class="line"><span>we frame</span></h2>
+    <h2 class="line"><span>we move</span></h2>
+    <h2 class="line"><span>we light</span></h2>
+    <h2 class="line line--last"><span>rooms that<br><em>breathe</em></span></h2>
+  </div>
+</section>
+
+<!-- FEATURED FILMS -->
+<section class="feats" id="films">
+  <article class="feat" data-i="1" data-view="VIEW">
+    <img class="feat__blur" src="f2.jpg" alt="" />
+    <div class="feat__film"><video src="f2.mp4" poster="f2.jpg" muted loop playsinline preload="metadata"></video></div>
+    <ul class="feat__meta mono"><li>Interior film</li><li>9:16 vertical</li><li>Dining room</li><li>Light + materials</li><li>Cut and grade</li></ul>
+    <p class="feat__yr mono">YR/<br>2026</p>
+    <h3 class="feat__title">Mr Nader<small class="mono">Dining room · Interior film</small></h3>
+    <button class="btn btn--light feat__btn" data-open="1">Play film</button>
+  </article>
+  <article class="feat" data-i="3" data-view="VIEW">
+    <img class="feat__blur" src="f4.jpg" alt="" />
+    <div class="feat__film"><video src="f4.mp4" poster="f4.jpg" muted loop playsinline preload="none"></video></div>
+    <ul class="feat__meta mono"><li>Interior film</li><li>9:16 vertical</li><li>Majlis</li><li>Gold and stone</li><li>Cut and grade</li></ul>
+    <p class="feat__yr mono">YR/<br>2026</p>
+    <h3 class="feat__title">Abdullah<br>Al Fawran<small class="mono">Majlis · Interior film</small></h3>
+    <button class="btn btn--light feat__btn" data-open="3">Play film</button>
+  </article>
+  <article class="feat" data-i="5" data-view="VIEW">
+    <img class="feat__blur" src="f6.jpg" alt="" />
+    <div class="feat__film"><video src="f6.mp4" poster="f6.jpg" muted loop playsinline preload="none"></video></div>
+    <ul class="feat__meta mono"><li>Interior film</li><li>9:16 vertical</li><li>Master suite</li><li>Soft light</li><li>Cut and grade</li></ul>
+    <p class="feat__yr mono">YR/<br>2026</p>
+    <h3 class="feat__title">Nader<br>Al Anzi<small class="mono">Master suite · Interior film</small></h3>
+    <button class="btn btn--light feat__btn" data-open="5">Play film</button>
+  </article>
+</section>
+
+<!-- MORE FILMS -->
+<section class="more" id="more">
+  <div class="more__head">
+    <p class="mono">//  More films</p>
+    <h2>From the archive</h2>
+    <p class="more__intro">Hover to preview, click to watch. Over sixty more films live in the full reel.</p>
+  </div>
+  <div class="grid" id="filmGrid"></div>
+  <div class="more__foot">
+    <span class="mono">68 films · restaurants, majlis, bedrooms, terraces</span>
+    <a class="btn btn--accent" href="https://wa.me/201062536391?text=Hi%20Basma%2C%20can%20I%20see%20the%20full%20reel%3F" target="_blank" rel="noopener">Ask for the full reel</a>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="proof" id="proof">
+  <div class="proof__stripes" aria-hidden="true"></div>
+  <p class="mono spaced" data-spell>Performance</p>
+  <h2 class="proof__title">The proof behind <br>the work</h2>
+  <p class="proof__lede"><i></i>From the first brief to the last frame, studios and homeowners keep coming back.</p>
+  <ul class="stats">
+    <li><b data-count="68" data-suffix="+">0</b><span class="mono">Films delivered</span><em class="mono">//001</em></li>
+    <li><b data-count="7" data-suffix="">0</b><span class="mono">Client projects</span><em class="mono">//002</em></li>
+    <li><b data-count="5" data-suffix="+">0</b><span class="mono">Years in motion</span><em class="mono">//003</em></li>
+    <li><b data-count="1" data-suffix="">0</b><span class="mono">Person, start to finish</span><em class="mono">//004</em></li>
+  </ul>
+  <p class="proof__cap mono">Clients who trusted the camera</p>
+  <div class="ticker" aria-hidden="true"><div class="ticker__track">
+    <span>Mr Nader</span><span>Abdullah Al Fawran</span><span>Al Jaafari</span><span>Nader Al Anzi</span><span>Magda</span><span>Nasser Al Amaad</span><span>Omar Bkazi</span>
+    <span>Mr Nader</span><span>Abdullah Al Fawran</span><span>Al Jaafari</span><span>Nader Al Anzi</span><span>Magda</span><span>Nasser Al Amaad</span><span>Omar Bkazi</span>
+  </div></div>
+</section>
+
+<!-- SERVICES -->
+<section class="svc" id="services">
+  <p class="mono svc__cap">What I do best, and what your next project needs most.</p>
+  <h2 class="svc__giant" id="svcGiant">services</h2>
+
+  <article class="row">
+    <header><p class="mono spaced" data-spell>Interiors</p><span class="mono">/01</span></header>
+    <h3 class="row__title">Interior films</h3>
+    <div class="row__body">
+      <figure><img src="f1.jpg" alt="Interior film still" loading="lazy" /><figcaption>Rooms turned into films you can feel before you stand in them.</figcaption></figure>
+      <ul class="plus"><li>Room walkthroughs</li><li>Material and light studies</li><li>Furniture films</li><li>Vertical and wide cuts</li><li>Social versions for every platform</li></ul>
     </div>
-
-    <div class="grid" id="filmGrid"></div>
-
-    <div class="archive" data-reveal>
-      <p><span class="mono">65+ films in the archive</span> — restaurants, majlis, bedrooms, terraces, brand films.</p>
-      <a class="btn btn--solid" href="https://wa.me/201062536391?text=Hi%20Basma%2C%20can%20I%20see%20the%20full%20reel%3F" target="_blank" rel="noopener">Ask for the full reel</a>
+  </article>
+  <article class="row">
+    <header><p class="mono spaced" data-spell>Outdoors</p><span class="mono">/02</span></header>
+    <h3 class="row__title">Landscape</h3>
+    <div class="row__body">
+      <figure><img src="f9.jpg" alt="Terrace and landscape still" loading="lazy" /><figcaption>Terraces, gardens and facades shown in their best hour of light.</figcaption></figure>
+      <ul class="plus"><li>Terrace and garden films</li><li>Facade reveals</li><li>Golden hour moods</li><li>Aerial feel and slow camera</li><li>Planting and season stories</li></ul>
     </div>
-  </section>
-
-  <!-- SERVICES -->
-  <section class="section services" id="services">
-    <div class="section__head">
-      <p class="label" data-reveal>// 02 — Services</p>
-      <h2 class="section__title" data-reveal>What I make</h2>
+  </article>
+  <article class="row">
+    <header><p class="mono spaced" data-spell>Identity</p><span class="mono">/03</span></header>
+    <h3 class="row__title">Brand films</h3>
+    <div class="row__body">
+      <figure><img src="f5.jpg" alt="Brand film still" loading="lazy" /><figcaption>Short films that carry a studio’s taste from first frame to last.</figcaption></figure>
+      <ul class="plus"><li>Studio and brand intros</li><li>Launch and project reveals</li><li>Reels for social</li><li>Title cards and end frames</li><li>Motion for your identity</li></ul>
     </div>
-    <ol class="service-list">
-      <li data-reveal>
-        <span class="mono">01</span>
-        <h3>Interior design films</h3>
-        <p>Room-by-room films that let a client walk a finished space before handover — and let a studio show work that photographs badly.</p>
-        <ul class="tags"><li>Walkthroughs</li><li>Material studies</li><li>Furniture films</li></ul>
-      </li>
-      <li data-reveal>
-        <span class="mono">02</span>
-        <h3>Landscape &amp; outdoor</h3>
-        <p>Gardens, terraces and facades, treated as slow cinema: water, greenery, evening light, no slideshow pacing.</p>
-        <ul class="tags"><li>Terraces</li><li>Gardens</li><li>Facades</li></ul>
-      </li>
-      <li data-reveal>
-        <span class="mono">03</span>
-        <h3>Brand films for design studios</h3>
-        <p>Identity films that give a studio or a real-estate brand a voice past the render — for launches, pitches and social.</p>
-        <ul class="tags"><li>Identity films</li><li>Launches</li><li>Reels</li></ul>
-      </li>
-      <li data-reveal>
-        <span class="mono">04</span>
-        <h3>Medical motion design</h3>
-        <p>The other half of my work: complex clinical cases turned into clear animation for doctors, clinics and patient education.</p>
-        <ul class="tags"><li>Case animation</li><li>Anatomy</li><li>Explainers</li></ul>
-      </li>
-    </ol>
-  </section>
-
-  <!-- STUDIO -->
-  <section class="section studio" id="studio">
-    <div class="studio__grid">
-      <div>
-        <p class="label" data-reveal>// 03 — Studio</p>
-        <h2 class="section__title" data-reveal>One designer,<br>one pair of eyes</h2>
-      </div>
-      <div class="studio__body">
-        <p data-reveal>
-          I'm Basma Elmogy, a motion designer based in Egypt. I work with interior designers,
-          architects and brands to turn finished spaces into films people respond to — and in a
-          separate lane, I animate medical cases for doctors.
-        </p>
-        <p data-reveal>
-          Nothing gets handed to a junior halfway through. I storyboard it, light it, animate it and
-          cut it, so the room you designed is still the room on screen.
-        </p>
-        <ul class="facts" data-reveal>
-          <li><span class="mono">Based</span> Egypt · remote worldwide</li>
-          <li><span class="mono">Tools</span> 3D render, motion, edit, grade</li>
-          <li><span class="mono">Clients</span> Interior studios, real estate, clinics</li>
-        </ul>
-      </div>
+  </article>
+  <article class="row">
+    <header><p class="mono spaced" data-spell>Medical</p><span class="mono">/04</span></header>
+    <h3 class="row__title">Medical motion</h3>
+    <div class="row__body">
+      <figure><img src="f8.jpg" alt="Motion still" loading="lazy" /><figcaption>Clear, calm animation that explains care and cases.</figcaption></figure>
+      <ul class="plus"><li>Case animation</li><li>Anatomy and procedure explainers</li><li>Clinic intros</li><li>Patient education clips</li><li>Doctor profile films</li></ul>
     </div>
-  </section>
+  </article>
+</section>
 
-  <!-- PROCESS -->
-  <section class="section process">
-    <p class="label" data-reveal>// 04 — Process</p>
-    <h2 class="section__title" data-reveal>How it goes</h2>
-    <ol class="steps">
-      <li data-reveal><span class="mono">01</span><h3>Brief &amp; space study</h3><p>I read the drawings, renders and mood before a single frame is set.</p></li>
-      <li data-reveal><span class="mono">02</span><h3>Storyboard &amp; camera</h3><p>Shot list, pacing and the two or three moments the film is built around.</p></li>
-      <li data-reveal><span class="mono">03</span><h3>Render, animate, edit</h3><p>Cameras move, light shifts, materials settle — then the cut and the grade.</p></li>
-      <li data-reveal><span class="mono">04</span><h3>Delivery &amp; revisions</h3><p>Vertical and wide cuts, social versions, and revisions until it is right.</p></li>
-    </ol>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="section contact" id="contact">
-    <p class="label" data-reveal>// 05 — Contact</p>
-    <h2 class="contact__title" data-reveal>Let's make your<br>space <em>move</em></h2>
-    <p class="contact__lede" data-reveal>Send the drawings, the renders, or just an idea. I'll tell you what the film could be.</p>
-    <div class="contact__actions" data-reveal>
-      <a class="btn btn--solid" href="https://wa.me/201062536391" target="_blank" rel="noopener">WhatsApp</a>
-      <a class="btn btn--ghost" href="https://www.basmaelmogy.com/contact-us" target="_blank" rel="noopener">Book a call</a>
-      <a class="btn btn--ghost" href="https://www.behance.net/Basmaelmogy" target="_blank" rel="noopener">Behance</a>
+<!-- PROCESS -->
+<section class="proc" id="process">
+  <p class="mono spaced" data-spell>How I work</p>
+  <h2 class="proc__title">The process behind <br>every film</h2>
+  <p class="proc__lede"><i></i>Clear steps, quick reviews and a clean delivery. Nothing gets stuck.</p>
+  <div class="proc__grid">
+    <div class="proc__big">
+      <h3>Services built on process, precision and one pair of eyes.</h3>
+      <p>Drawings, camera, light, cut and grade. You deal with one person from first message to final file.</p>
+      <a class="btn btn--accent" href="https://wa.me/201062536391" target="_blank" rel="noopener">Chat with Basma</a>
     </div>
-  </section>
+    <div class="step"><em class="mono">//01</em><p class="mono spaced" data-spell>Brief</p><p>I read the drawings, renders and mood before a single frame is set.</p></div>
+    <div class="step"><em class="mono">//02</em><p class="mono spaced" data-spell>Camera</p><p>Shot list, pacing and the two or three moments the film is built around.</p></div>
+    <div class="step"><em class="mono">//03</em><p class="mono spaced" data-spell>Render</p><p>Cameras move, light shifts, materials settle. Then the cut and the grade.</p></div>
+    <div class="step"><em class="mono">//04</em><p class="mono spaced" data-spell>Deliver</p><p>Vertical and wide cuts, social versions, and revisions until it is right.</p></div>
+  </div>
+  <div class="proc__case">
+    <button class="case__film" data-open="0" data-view="PLAY" aria-label="Play Mr Nader reception"><img src="f1.jpg" alt="" /><span class="mono">Mr Nader</span></button>
+    <p class="case__txt">Step inside one of the projects. From first brief to the finished film, see what makes the work different.</p>
+    <div class="case__cta"><h3>The process in motion</h3><p>A real project where drawings, light and camera lined up as they do today.</p><button class="btn btn--accent" data-open="0">Watch the film</button></div>
+  </div>
+</section>
 
-  <footer class="footer">
-    <img src="logo.png" alt="Basma Elmogy" class="footer__logo" />
-    <nav class="footer__nav">
-      <a href="#films">Films</a><a href="#services">Services</a><a href="#studio">Studio</a><a href="#contact">Contact</a>
-    </nav>
-    <p class="mono mono--muted">© 2026 Basma Elmogy</p>
-  </footer>
+<!-- WHY -->
+<section class="why" id="why">
+  <p class="mono spaced" data-spell>Why work with me</p>
+  <h2 class="why__title">Designed to make <br>your life easier</h2>
+  <p class="proc__lede proc__lede--dark"><i></i>Clear process, quick reviews and a clean file at the end.</p>
+  <div class="bento">
+    <div class="bc bc--a"><p class="small">we listen.<br>we imagine.<br>we film.</p><div class="dots"><b></b><b></b><b></b></div><p class="bc__cap">Ideas <span>that start with you</span></p></div>
+    <div class="bc bc--b"><div class="bc__top"><h4>Client satisfaction</h4><span class="acc">5 / 5</span></div><ul class="chips"><li><b>9:16</b> and wide cuts</li><li><b>24h</b> reply on messages</li><li><b>1</b> person, start to finish</li><li><b>∞</b> revisions until right</li></ul><p class="bc__cap">Built from real client work.</p></div>
+    <div class="bc bc--c"><p class="small">No reheated or pre-made.<br>Every project starts fresh.</p><div class="spin" aria-hidden="true"><img src="logo.png" alt="" /></div><p class="bc__cap"><span>Custom work</span> from day one.</p></div>
+    <div class="bc bc--d"><h4>Formats</h4><p>Vertical for reels and stories, wide for websites and presentations, and short loops for social.</p><ul class="tagrow"><li>9:16</li><li>16:9</li><li>1:1</li><li>Loops</li></ul></div>
+    <div class="bc bc--e"><h4>Built for the long run</h4><p>With you beyond the first film.</p><ul class="plus plus--dark"><li>New cuts as you grow</li><li>Long-term partnership</li><li>Fresh rooms, same look</li></ul></div>
+    <div class="bc bc--f"><h4>Quick intro call, no strings attached.</h4><p>Let’s chat, or just say hello.</p><a class="btn btn--accent" href="https://www.basmaelmogy.com/contact-us" target="_blank" rel="noopener">Book a call</a></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="book" id="contact">
+  <p class="mono spaced" data-spell>Book a call</p>
+  <h2 class="book__title">Let’s make your<br>space <em>move</em></h2>
+  <p class="book__lede">Send the drawings, the renders, or just an idea. I’ll tell you what the film could be.</p>
+  <div class="book__btns">
+    <a class="btn btn--accent" href="https://wa.me/201062536391" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn btn--light" href="https://www.basmaelmogy.com/contact-us" target="_blank" rel="noopener">Book a call</a>
+    <a class="btn btn--light" href="https://www.behance.net/Basmaelmogy" target="_blank" rel="noopener">Behance</a>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot__top">
+    <img src="logo.png" alt="Basma Elmogy" />
+    <nav><a href="#films">Films</a><a href="#services">Services</a><a href="#why">Studio</a><a href="#contact">Contact</a></nav>
+    <p class="mono">© 2026 Basma Elmogy</p>
+  </div>
+  <div class="foot__word" aria-hidden="true">Basma\Elmogy</div>
+</footer>
 </main>
+
+<a class="badge" id="badge" href="#contact"><i></i><span>Book a call<small class="mono">Open for projects</small></span></a>
 
 <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Film">
   <button class="lightbox__close" id="lightboxClose" aria-label="Close">Close</button>
   <div class="lightbox__inner">
     <video id="lightboxVideo" controls playsinline preload="metadata"></video>
-    <div class="lightbox__meta">
-      <span class="mono" id="lightboxClient"></span>
-      <span class="mono mono--muted" id="lightboxTitle"></span>
-    </div>
+    <div class="lightbox__meta"><span class="mono" id="lightboxClient"></span><span class="mono dim" id="lightboxTitle"></span></div>
   </div>
 </div>
 
-<script src="app.js"></script>
-<script src="fx.js"></script>
+<script src="s2.js"></script>
 </body>
 </html>
