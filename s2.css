@@ -25,7 +25,7 @@ ul{list-style:none}
 .bar__burger[aria-expanded=true] span:last-child{transform:translateY(-3px) rotate(-45deg)}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px;border-radius:5px;font:500 12px "Fragment Mono",monospace;text-transform:uppercase;letter-spacing:-.02em;transition:background .3s,transform .3s;will-change:transform}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px;border-radius:5px;font:500 12px "Fragment Mono",monospace;text-transform:uppercase;letter-spacing:-.02em;transition:background .3s,transform .3s;will-change:transform}
 .btn::after{content:"→";font-size:14px;transition:transform .3s}
 .btn:hover::after{transform:translateX(4px)}
 .btn--accent{background:var(--acc);color:#0b0a0d}
@@ -261,7 +261,7 @@ a:hover>.roll>span,.btn:hover .roll>span,button:hover>.roll>span{transform:trans
   .hero__lead{max-width:84vw;top:90px}
   .hero__kicker{top:62px}
   .hero__count{top:auto;bottom:340px;right:var(--pad)}
-  .hero__word{left:var(--pad);font-size:17vw;top:46%}
+  .hero__word{left:var(--pad);font-size:13.4vw;top:46%}
   .reel{width:42vw;bottom:128px}
   .hero__foot{bottom:60px;max-width:46vw}
   .hero__foot>p:first-child{display:none}
