@@ -169,7 +169,7 @@ function frame() {
   badge.classList.toggle("is-on", y > vh * .8);
   if (heroFilm && !reduced) heroFilm.style.transform = `translateY(${Math.min(y, vh) * -.08}px) scale(${1 + Math.min(y, vh) / vh * .04})`;
   bwGroups.forEach(({ el, words }) => {
-    const r = el.getBoundingClientRect(), p = Math.min(1, Math.max(0, (vh * .92 - r.top) / (vh * .5)));
+    const r = el.getBoundingClientRect(), p = Math.min(1, Math.max(0, (vh * 1.12 - r.top) / (vh * .45)));
     const n = Math.round(p * words.length);
     words.forEach((w, i) => w.classList.toggle("on", i < n));
   });
