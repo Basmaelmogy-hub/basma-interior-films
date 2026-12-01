@@ -213,7 +213,7 @@ if (fine && !reduced) {
   };
   const go = () => { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } };
   addEventListener("wheel", (e) => {
-    if (e.ctrlKey || document.body.classList.contains("lb-open") || document.body.classList.contains("is-loading") || e.target.closest("video[controls]")) return;
+    if (e.ctrlKey || document.body.classList.contains("lb-open") || document.body.classList.contains("is-loading") || (e.target.closest && e.target.closest("video[controls]"))) return;
     e.preventDefault();
     if (!raf) { cur = target = scrollY; }
     const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
