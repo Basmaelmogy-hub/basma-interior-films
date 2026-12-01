@@ -231,3 +231,6 @@ function frame() {
 addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
 addEventListener("resize", frame); frame();
 })();
+
+/* scroll progress (from v1) */
+(() => { const pr = document.getElementById("progress"); if (!pr) return; const f = () => { const h = document.documentElement.scrollHeight - innerHeight; pr.style.transform = "scaleX(" + (h > 0 ? scrollY / h : 0) + ")"; }; addEventListener("scroll", f, { passive: true }); f(); })();

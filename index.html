@@ -8,15 +8,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fragment+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="s2.css?v=3" />
+<link rel="stylesheet" href="s2.css?v=4" />
 </head>
 <body>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="bar" id="bar">
   <a class="bar__logo" href="#top" aria-label="Basma Elmogy, home"><img src="logo.png" alt="Basma Elmogy" /></a>
   <nav class="bar__nav" id="barNav">
     <a href="#films">Films<sup>9</sup></a>
-    <a href="#why">Studio</a>
+    <a href="#studio">Studio</a>
     <a href="#services">Services<sup>4</sup></a>
   </nav>
   <a class="bar__contact" href="#contact">Contact</a>
@@ -160,6 +162,26 @@
   </article>
 </section>
 
+<!-- STUDIO -->
+<section class="studio" id="studio">
+  <div class="studio__grid">
+    <div>
+      <p class="mono spaced" data-spell>Studio</p>
+      <h2 class="studio__title">One designer,<br>one pair <em>of eyes</em></h2>
+      <ul class="studio__facts mono">
+        <li><span>Based</span>Cairo, Egypt. Working worldwide</li>
+        <li><span>Tools</span>3D render, motion, edit, grade</li>
+        <li><span>Clients</span>Interior studios, real estate, clinics</li>
+      </ul>
+    </div>
+    <div class="studio__body">
+      <p>I’m Basma Elmogy, a motion designer based in Egypt. I work with interior designers, architects and brands to turn finished spaces into films people respond to. In a separate lane, I animate medical cases for doctors.</p>
+      <p>Nothing gets handed to a junior halfway through. I storyboard it, light it, animate it and cut it, so the room you designed is still the room on screen.</p>
+      <a class="btn btn--accent" href="#contact">Start a project</a>
+    </div>
+  </div>
+</section>
+
 <!-- PROCESS -->
 <section class="proc" id="process">
   <p class="mono spaced" data-spell>How I work</p>
@@ -213,7 +235,7 @@
 <footer class="foot">
   <div class="foot__top">
     <img src="logo.png" alt="Basma Elmogy" />
-    <nav><a href="#films">Films</a><a href="#services">Services</a><a href="#why">Studio</a><a href="#contact">Contact</a></nav>
+    <nav><a href="#films">Films</a><a href="#services">Services</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav>
     <p class="mono">© 2026 Basma Elmogy</p>
   </div>
   <div class="foot__word" aria-hidden="true">Basma\Elmogy</div>
@@ -230,6 +252,6 @@
   </div>
 </div>
 
-<script src="s2.js?v=3"></script>
+<script src="s2.js?v=4"></script>
 </body>
 </html>
