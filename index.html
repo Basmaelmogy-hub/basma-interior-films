@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fragment+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="s2.css?v=12" />
+<link rel="stylesheet" href="s2.css?v=13" />
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -116,41 +116,83 @@
 
 <!-- SERVICES -->
 <section class="svc" id="services">
-  <p class="mono svc__cap">For interior and exterior design companies, and the clients they design for.</p>
-  <h2 class="svc__giant" id="svcGiant">services</h2>
-
-  <article class="row">
-    <header><p class="mono spaced" data-spell>Interiors</p><span class="mono">/01</span></header>
-    <h3 class="row__title">Interior design films</h3>
-    <div class="row__body">
-      <figure><img src="f1.jpg" alt="Interior design film still" loading="lazy" /><figcaption>Renders and finished rooms turned into films that sell the design before anyone walks in.</figcaption></figure>
-      <ul class="plus"><li>Room walkthroughs</li><li>Material and light studies</li><li>Before and after reveals</li><li>Vertical and wide cuts</li><li>Social versions for every platform</li></ul>
+  <div class="svc__head">
+    <p class="mono svc__kick">// What I make</p>
+    <h2 class="svc__giant" id="svcGiant">services</h2>
+    <p class="svc__cap">For interior and exterior design companies, and the clients they design for. Film, motion and design from one pair of hands.</p>
+  </div>
+  <div class="svc__wrap">
+    <div class="svc__stage" aria-hidden="true">
+      <video src="a3.mp4" poster="a3.jpg" muted loop playsinline preload="metadata" class="is-on"></video>
+      <video src="f9.mp4" poster="f9.jpg" muted loop playsinline preload="none"></video>
+      <video src="a6.mp4" poster="a6.jpg" muted loop playsinline preload="none"></video>
+      <video src="a7.mp4" poster="a7.jpg" muted loop playsinline preload="none"></video>
+      <span class="svc__count mono"><b id="svcNo">01</b> / 04</span>
+      <span class="svc__label mono" id="svcLabel">Interiors</span>
     </div>
-  </article>
-  <article class="row">
-    <header><p class="mono spaced" data-spell>Exteriors</p><span class="mono">/02</span></header>
-    <h3 class="row__title">Exterior and landscape</h3>
-    <div class="row__body">
-      <figure><img src="f9.jpg" alt="Terrace and landscape still" loading="lazy" /><figcaption>Facades, villas, terraces and gardens shown in their best hour of light.</figcaption></figure>
-      <ul class="plus"><li>Facade and villa reveals</li><li>Terrace and garden films</li><li>Landscape walkthroughs</li><li>Day to night moods</li><li>Slow aerial camera</li></ul>
-    </div>
-  </article>
-  <article class="row">
-    <header><p class="mono spaced" data-spell>Motion &amp; edit</p><span class="mono">/03</span></header>
-    <h3 class="row__title">Motion graphics and editing</h3>
-    <div class="row__body">
-      <figure><img src="f5.jpg" alt="Motion and edit still" loading="lazy" /><figcaption>Motion, edit and grade in one place, so every cut feels like your studio.</figcaption></figure>
-      <ul class="plus"><li>Motion graphics and titles</li><li>Video editing and pacing</li><li>Colour grading</li><li>Logo and brand animation</li><li>Reels, stories and ads</li></ul>
-    </div>
-  </article>
-  <article class="row">
-    <header><p class="mono spaced" data-spell>Design</p><span class="mono">/04</span></header>
-    <h3 class="row__title">Graphic design</h3>
-    <div class="row__body">
-      <figure><img src="f8.jpg" alt="Graphic design still" loading="lazy" /><figcaption>Visuals that match the quality of the spaces you design.</figcaption></figure>
-      <ul class="plus"><li>Social posts and carousels</li><li>Project presentations and portfolios</li><li>Mood boards and design boards</li><li>Brand visuals and identity assets</li><li>Covers, thumbnails and ads</li></ul>
-    </div>
-  </article>
+    <ol class="svc__list" id="svcList">
+    <li class="sv is-on" data-k="0">
+      <button type="button" class="sv__btn" aria-expanded="true" aria-controls="sv0">
+        <span class="sv__no mono">01</span>
+        <span class="sv__name">Interior design films</span>
+        <span class="sv__kind mono">Interiors</span>
+        <span class="sv__icon" aria-hidden="true"></span>
+      </button>
+      <div class="sv__more" id="sv0"><div class="sv__inner">
+        <img class="sv__thumb" src="a3.jpg" alt="" loading="lazy" />
+        <p class="sv__desc">Renders and finished rooms turned into films that sell the design before anyone walks in.</p>
+        <ul class="sv__tags"><li>Room walkthroughs</li><li>Material and light studies</li><li>Before and after reveals</li><li>Vertical and wide cuts</li><li>Social versions</li></ul>
+        <p class="sv__for mono"><span>Best for</span>Interior design companies, architects, homeowners</p>
+      </div></div>
+    </li>
+    <li class="sv" data-k="1">
+      <button type="button" class="sv__btn" aria-expanded="false" aria-controls="sv1">
+        <span class="sv__no mono">02</span>
+        <span class="sv__name">Exterior and landscape</span>
+        <span class="sv__kind mono">Exteriors</span>
+        <span class="sv__icon" aria-hidden="true"></span>
+      </button>
+      <div class="sv__more" id="sv1"><div class="sv__inner">
+        <img class="sv__thumb" src="f9.jpg" alt="" loading="lazy" />
+        <p class="sv__desc">Facades, villas, terraces and gardens shown in their best hour of light.</p>
+        <ul class="sv__tags"><li>Facade and villa reveals</li><li>Terrace and garden films</li><li>Landscape walkthroughs</li><li>Day to night moods</li><li>Slow aerial camera</li></ul>
+        <p class="sv__for mono"><span>Best for</span>Landscape studios, developers, real estate</p>
+      </div></div>
+    </li>
+    <li class="sv" data-k="2">
+      <button type="button" class="sv__btn" aria-expanded="false" aria-controls="sv2">
+        <span class="sv__no mono">03</span>
+        <span class="sv__name">Motion graphics and editing</span>
+        <span class="sv__kind mono">Motion &amp; edit</span>
+        <span class="sv__icon" aria-hidden="true"></span>
+      </button>
+      <div class="sv__more" id="sv2"><div class="sv__inner">
+        <img class="sv__thumb" src="a6.jpg" alt="" loading="lazy" />
+        <p class="sv__desc">Motion, edit and grade in one place, so every cut feels like your studio.</p>
+        <ul class="sv__tags"><li>Motion graphics and titles</li><li>Editing and pacing</li><li>Colour grading</li><li>Logo and brand animation</li><li>Reels, stories and ads</li></ul>
+        <p class="sv__for mono"><span>Best for</span>Studios that post weekly and need one steady hand</p>
+      </div></div>
+    </li>
+    <li class="sv" data-k="3">
+      <button type="button" class="sv__btn" aria-expanded="false" aria-controls="sv3">
+        <span class="sv__no mono">04</span>
+        <span class="sv__name">Graphic design</span>
+        <span class="sv__kind mono">Design</span>
+        <span class="sv__icon" aria-hidden="true"></span>
+      </button>
+      <div class="sv__more" id="sv3"><div class="sv__inner">
+        <img class="sv__thumb" src="a7.jpg" alt="" loading="lazy" />
+        <p class="sv__desc">Visuals that match the quality of the spaces you design.</p>
+        <ul class="sv__tags"><li>Social posts and carousels</li><li>Presentations and portfolios</li><li>Mood and design boards</li><li>Brand visuals</li><li>Covers and thumbnails</li></ul>
+        <p class="sv__for mono"><span>Best for</span>Design brands building their look online</p>
+      </div></div>
+    </li>
+    </ol>
+  </div>
+  <div class="svc__foot">
+    <p class="mono">One designer · start to finish · 9:16, 16:9 and 1:1</p>
+    <a class="btn btn--accent" href="https://www.basmaelmogy.com/contact-us" target="_blank" rel="noopener">Book a call</a>
+  </div>
 </section>
 
 <!-- STUDIO -->
@@ -247,9 +289,9 @@
   </div>
 </div>
 
-<script src="projects.js?v=12"></script>
-<script src="motion.js?v=12"></script>
-<script src="s2.js?v=12"></script>
-<script src="fx.js?v=12"></script>
+<script src="projects.js?v=13"></script>
+<script src="motion.js?v=13"></script>
+<script src="s2.js?v=13"></script>
+<script src="fx.js?v=13"></script>
 </body>
 </html>

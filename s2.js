@@ -316,3 +316,35 @@ addEventListener("resize", frame); frame();
 
 /* scroll progress (from v1) */
 (() => { const pr = document.getElementById("progress"); if (!pr) return; const f = () => { const h = document.documentElement.scrollHeight - innerHeight; pr.style.transform = "scaleX(" + (h > 0 ? scrollY / h : 0) + ")"; }; addEventListener("scroll", f, { passive: true }); f(); })();
+
+/* services: one open at a time; the stage plays the matching film */
+(() => {
+  const list = document.getElementById("svcList"); if (!list) return;
+  const items = [...list.querySelectorAll(".sv")];
+  const vids = [...document.querySelectorAll(".svc__stage video")];
+  const no = document.getElementById("svcNo"), label = document.getElementById("svcLabel");
+  const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let cur = 0, inView = false;
+  const sync = () => vids.forEach((v, i) => {
+    const on = i === cur; v.classList.toggle("is-on", on);
+    if (on && inView && !reduced && getComputedStyle(v.parentElement).display !== "none") { if (v.preload === "none") v.preload = "auto"; v.play().catch(() => {}); }
+    else v.pause();
+  });
+  const open = (k, toggle) => {
+    if (toggle && k === cur && !fine) k = -1;
+    items.forEach((it, i) => { const on = i === k; it.classList.toggle("is-on", on); it.querySelector(".sv__btn").setAttribute("aria-expanded", String(on)); });
+    if (k < 0) { cur = -1; return sync(); }
+    cur = k;
+    if (no) no.textContent = String(k + 1).padStart(2, "0");
+    if (label) label.textContent = items[k].querySelector(".sv__kind").textContent;
+    sync();
+  };
+  items.forEach((it, i) => {
+    const b = it.querySelector(".sv__btn");
+    b.addEventListener("click", () => open(i, true));
+    b.addEventListener("focus", () => fine && open(i));
+    if (fine) it.addEventListener("mouseenter", () => open(i));
+  });
+  new IntersectionObserver((es) => es.forEach((e) => { inView = e.isIntersecting; sync(); }), { threshold: .15 }).observe(list.closest(".svc"));
+})();
