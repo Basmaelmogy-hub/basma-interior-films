@@ -14,7 +14,18 @@ const workFilms = films.filter((f) => !f.reel);
 
 /* skip seconds per video file (some films open with a contact-sheet montage) */
 const skipTo = {};
-films.forEach((f) => { if (f.skip) skipTo[f.src] = f.skip; });
+const endAt = {};
+films.forEach((f) => { if (f.skip) skipTo[f.src] = f.skip; if (f.end) endAt[f.src] = f.end; });
+
+/* hero: soft cross-fade through design stills */
+const slides = $$("#heroSlides img");
+if (slides.length > 1 && !reduced) {
+  let cur = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    slides[cur].classList.remove("is-on"); cur = (cur + 1) % slides.length; slides[cur].classList.add("is-on");
+  }, 5200);
+}
 
 /* stats + nav count + client strip */
 const stats = { films: SITE.stats.films || workFilms.length, clients: SITE.stats.clients || SITE.projects.length, years: SITE.stats.years || 1 };
@@ -45,12 +56,21 @@ const reelBtn = $("#reel"), reelV = $("#reelVideo");
 if (reelBtn && reelIndex >= 0) { reelV.src = films[reelIndex].src; reelV.poster = films[reelIndex].poster || ""; reelBtn.dataset.open = reelIndex; }
 else if (reelBtn) reelBtn.hidden = true;
 
+/* trim every video: skip the opening montage, and never show the outro / contact card.
+   Previews loop back to the start; the lightbox pauses at the cut point. */
 function trimVideo(v) {
-  const k = Object.keys(skipTo).find((n) => (v.getAttribute("src") || v.currentSrc || "").endsWith(n));
-  if (!k) return;
-  const t = skipTo[k];
-  const fix = () => { if (v.currentTime < t) v.currentTime = t; };
-  v.addEventListener("loadedmetadata", fix); v.addEventListener("timeupdate", fix); v.addEventListener("play", fix);
+  const fix = () => {
+    const src = v.getAttribute("src") || ""; if (!src) return;
+    const t = skipTo[src] || 0, e = endAt[src];
+    if (v.currentTime < t) v.currentTime = t;
+    else if (e && v.currentTime >= e) {
+      if (v.id === "lightboxVideo") { v.pause(); v.currentTime = e - 0.05; }
+      else v.currentTime = t;
+    }
+  };
+  ["loadedmetadata", "timeupdate", "play", "seeked"].forEach((ev) => v.addEventListener(ev, fix));
+  let raf = 0; const watch = () => { fix(); raf = v.paused ? 0 : requestAnimationFrame(watch); };
+  v.addEventListener("playing", () => { if (!raf) raf = requestAnimationFrame(watch); });
 }
 
 /* ---------- start (no loader: the reference starts its choreography at load) ---------- */
@@ -164,8 +184,7 @@ addEventListener("keydown", (e) => { if (e.key === "Escape" && box.classList.con
 $$("[data-open]").forEach((b) => b.addEventListener("click", () => openBox(+b.dataset.open)));
 $$(".feat").forEach((f) => f.addEventListener("click", (e) => { if (!e.target.closest("button")) openBox(+f.dataset.i); }));
 
-$$("video").forEach((v) => { if (v.id !== "lightboxVideo") trimVideo(v); });
-bv.addEventListener("loadedmetadata", () => { const t = skipTo[bv.getAttribute("src") || ""]; if (t && bv.currentTime < t) bv.currentTime = t; });
+$$("video").forEach(trimVideo);
 
 /* ---------- clock, counters ---------- */
 const clock = $("#clock");

@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fragment+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="s2.css?v=11" />
+<link rel="stylesheet" href="s2.css?v=12" />
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -40,7 +40,14 @@
 
 <!-- HERO -->
 <section class="hero" id="hero">
-  <video class="hero__bg" id="heroVideo" src="f2.mp4" poster="fp2.jpg" autoplay muted loop playsinline preload="auto"></video>
+  <div class="hero__bg" id="heroSlides" aria-hidden="true">
+    <img src="hero/f2.jpg" alt="" class="is-on" fetchpriority="high" />
+    <img src="hero/f5.jpg" alt="" loading="lazy" />
+    <img src="hero/f6.jpg" alt="" loading="lazy" />
+    <img src="hero/f4.jpg" alt="" loading="lazy" />
+    <img src="hero/f9.jpg" alt="" loading="lazy" />
+    <img src="hero/f8.jpg" alt="" loading="lazy" />
+  </div>
   <div class="hero__shade"></div>
   <div class="hero__rail" aria-hidden="true"><span>// 00.01°</span><span>// 00.02°</span><span>// 00.03°</span><span>// 00.04°</span></div>
   <p class="hero__kicker mono">let’s make spaces move</p>
@@ -87,7 +94,7 @@
   <div class="grid" id="filmGrid"></div>
   <div class="more__foot">
     <span class="mono" id="moreCount">restaurants, majlis, bedrooms, terraces</span>
-    <a class="btn btn--accent" href="https://wa.me/201062536391?text=Hi%20Basma%2C%20can%20I%20see%20the%20full%20reel%3F" target="_blank" rel="noopener">Ask for the full reel</a>
+    <a class="btn btn--accent" href="https://www.basmaelmogy.com/contact-us" target="_blank" rel="noopener">Book a call</a>
   </div>
 </section>
 
@@ -175,7 +182,7 @@
     <div class="proc__big">
       <h3>Services built on process, precision and one pair of eyes.</h3>
       <p>Drawings, camera, light, cut and grade. You deal with one person from first message to final file.</p>
-      <a class="btn btn--accent" href="https://wa.me/201062536391" target="_blank" rel="noopener">Chat with Basma</a>
+      <a class="btn btn--accent" href="https://www.basmaelmogy.com/contact-us" target="_blank" rel="noopener">Book a call</a>
     </div>
     <div class="step"><em class="mono">//01</em><p class="mono spaced" data-spell>Brief</p><p>I read the drawings, renders and mood before a single frame is set.</p></div>
     <div class="step"><em class="mono">//02</em><p class="mono spaced" data-spell>Camera</p><p>Shot list, pacing and the two or three moments the film is built around.</p></div>
@@ -183,7 +190,7 @@
     <div class="step"><em class="mono">//04</em><p class="mono spaced" data-spell>Deliver</p><p>Vertical and wide cuts, social versions, and revisions until it is right.</p></div>
   </div>
   <div class="proc__case">
-    <button class="case__film" data-open="0" data-view="PLAY" aria-label="Play Hawyia Interior Design living room"><img src="f1.jpg" alt="" /><span class="mono">Hawyia Interior Design</span></button>
+    <button class="case__film" data-open="0" data-view="PLAY" aria-label="Play Mr Nader reception"><img src="f1.jpg" alt="" /><span class="mono">Mr Nader</span></button>
     <p class="case__txt">Step inside one of the projects. From first brief to the finished film, see what makes the work different.</p>
     <div class="case__cta"><h3>The process in motion</h3><p>A real project where drawings, light and camera lined up as they do today.</p><button class="btn btn--accent" data-open="0">Watch the film</button></div>
   </div>
@@ -214,9 +221,8 @@
     <p class="book__reply mono"><i></i>Usually replies within 24 hours</p>
   </div>
   <ul class="book__list">
-    <li><a href="https://wa.me/201062536391" target="_blank" rel="noopener"><span class="mono">01 / WhatsApp</span><b>+20 106 253 6391</b><i>→</i></a></li>
-    <li><a href="https://www.basmaelmogy.com/contact-us" target="_blank" rel="noopener"><span class="mono">02 / Intro call</span><b>Book a call</b><i>→</i></a></li>
-    <li><a href="https://www.behance.net/Basmaelmogy" target="_blank" rel="noopener"><span class="mono">03 / Portfolio</span><b>Behance</b><i>→</i></a></li>
+    <li><a href="https://www.basmaelmogy.com/contact-us" target="_blank" rel="noopener"><span class="mono">01 / Intro call</span><b>Book a call</b><i>→</i></a></li>
+    <li><a href="https://www.behance.net/Basmaelmogy" target="_blank" rel="noopener"><span class="mono">02 / Portfolio</span><b>Behance</b><i>→</i></a></li>
     <li class="book__info"><span class="mono">Based in</span><b>Cairo, Egypt<small class="mono"> · working worldwide</small></b></li>
   </ul>
 </section>
@@ -241,9 +247,9 @@
   </div>
 </div>
 
-<script src="projects.js?v=11"></script>
-<script src="motion.js?v=11"></script>
-<script src="s2.js?v=11"></script>
-<script src="fx.js?v=11"></script>
+<script src="projects.js?v=12"></script>
+<script src="motion.js?v=12"></script>
+<script src="s2.js?v=12"></script>
+<script src="fx.js?v=12"></script>
 </body>
 </html>
