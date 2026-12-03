@@ -15,15 +15,32 @@
    ===================================================================== */
 window.SITE = {
   /* numbers shown in the hero and the "proof" section */
-  stats: { films: 68, clients: 7, years: 5 },
+  stats: { films: 68, clients: 8, years: 5 },
 
   /* the small "Showreel" box in the hero opens this video */
-  showreel: { src: "f7.mp4", poster: "f7.jpg", title: "Showreel 2026", end: 25.6 },
+  showreel: { src: "a6.mp4", poster: "a6.jpg", title: "2025 recap" },
 
   /* extra names for the moving client strip (clients with no films on the site yet) */
   extraClients: ["Nasser Al Amaad", "Omar Bkazi"],
 
   projects: [
+    {
+      /* name as it appears in the reels; outros already cut out of these files */
+      client: "A2Z Architects Studio",
+      year: 2026,
+      films: [
+        { room: "Reception design", src: "a1.mp4", poster: "a1.jpg",
+          featured: { blur: "ap1.jpg", tags: ["Interior film", "9:16 vertical", "Reception", "Mansoura, Egypt", "Cut and grade"] } },
+        { room: "Men's salon", src: "a2.mp4", poster: "a2.jpg", year: 2025,
+          featured: { blur: "ap2.jpg", tags: ["Interior film", "9:16 vertical", "Men's salon", "Sheikh Zayed, Cairo", "Cut and grade"] } },
+        { room: "Dining room", src: "a3.mp4", poster: "a3.jpg" },
+        { room: "Bridal boutique", src: "a4.mp4", poster: "a4.jpg" },
+        { room: "Bedroom, design to reality", src: "a5.mp4", poster: "a5.jpg", year: 2025 },
+        { room: "2025 recap", src: "a6.mp4", poster: "a6.jpg", year: 2025 },
+        { room: "Dining room post I", src: "a7.mp4", poster: "a7.jpg", year: 2025 },
+        { room: "Dining room post II", src: "a8.mp4", poster: "a8.jpg", year: 2025 }
+      ]
+    },
     {
       client: "Mr Nader",
       year: 2026,
@@ -38,8 +55,7 @@ window.SITE = {
       client: "Abdullah Al Fawran",
       year: 2026,
       films: [
-        { room: "Living room", src: "f4.mp4", poster: "f4.jpg", skip: 4, end: 18.6,
-          featured: { blur: "fp4.jpg", tags: ["Interior film", "9:16 vertical", "Living room", "Soft light", "Cut and grade"] } }
+        { room: "Living room", src: "f4.mp4", poster: "f4.jpg", skip: 4, end: 18.6 }
       ]
     },
     {
