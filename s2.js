@@ -35,6 +35,7 @@ if (slides.length > 1 && !reduced) {
 /* stats + nav count + client strip */
 const stats = { films: SITE.stats.films || workFilms.length, clients: SITE.stats.clients || SITE.projects.length, years: SITE.stats.years || 1 };
 $$("[data-stat]").forEach((b) => (b.dataset.count = stats[b.dataset.stat] || 0));
+const whyF = $("#whyFilms"); if (whyF && whyF.firstChild) whyF.firstChild.textContent = stats.films; /* keeps the why section in step with projects.js */
 const fc = $("#filmCount"); if (fc) fc.textContent = workFilms.length;
 const names = [...new Set([...SITE.projects.map((p) => p.client).filter((n) => !/^private/i.test(n)), ...(SITE.extraClients || [])])];
 const tk = $("#ticker");
