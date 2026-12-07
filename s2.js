@@ -11,6 +11,11 @@ SITE.projects.forEach((p, pi) => (p.films || []).forEach((f) => films.push({ ...
 if (SITE.showreel) films.push({ ...SITE.showreel, client: "Showreel", room: SITE.showreel.title || "", reel: true });
 const reelIndex = films.findIndex((f) => f.reel);
 const workFilms = films.filter((f) => !f.reel);
+/* light versions: t/ = small poster, p/ = short silent preview (already trimmed), b/ = pre-blurred backdrop.
+   The full file is only loaded in the lightbox. */
+const thumb = (f) => "t/" + (f.poster || "");
+const prev = (f) => "p/" + f.src;
+const pad2 = (n) => String(n).padStart(2, "0");
 
 /* skip seconds per video file (some films open with a contact-sheet montage) */
 const skipTo = {};
@@ -42,8 +47,8 @@ films.forEach((f, i) => {
   const a = document.createElement("article");
   a.className = "feat"; a.dataset.i = i; a.dataset.view = "VIEW";
   const title = f.client.length > 10 ? esc(f.client).replace(" ", "<br>") : esc(f.client);
-  a.innerHTML = `<img class="feat__blur" src="${esc(f.featured.blur || f.poster)}" alt="" />
-    <div class="feat__film"><video src="${esc(f.src)}" poster="${esc(f.featured.blur || f.poster)}" muted loop playsinline preload="metadata"></video></div>
+  a.innerHTML = `<img class="feat__blur" src="${esc(f.featured.blur ? "b/" + f.featured.blur : thumb(f))}" alt="" loading="lazy" />
+    <div class="feat__film"><video data-src="${esc(prev(f))}" poster="${esc(thumb(f))}" muted loop playsinline preload="none"></video></div>
     <ul class="feat__meta mono">${(f.featured.tags || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
     <p class="feat__yr mono">YR/<br>${esc(f.year || "")}</p>
     <h3 class="feat__title">${title}<small class="mono">${esc(f.room)} · Interior film</small></h3>
@@ -53,7 +58,12 @@ films.forEach((f, i) => {
 
 /* showreel box in the hero */
 const reelBtn = $("#reel"), reelV = $("#reelVideo");
-if (reelBtn && reelIndex >= 0) { reelV.src = films[reelIndex].src; reelV.poster = films[reelIndex].poster || ""; reelBtn.dataset.open = reelIndex; }
+if (reelBtn && reelIndex >= 0) {
+  reelV.poster = thumb(films[reelIndex]); reelBtn.dataset.open = reelIndex;
+  /* start the small preview only after the page has finished loading */
+  const startReel = () => { if (reduced) return; reelV.src = prev(films[reelIndex]); reelV.play().catch(() => {}); };
+  if (document.readyState === "complete") setTimeout(startReel, 600); else addEventListener("load", () => setTimeout(startReel, 600));
+}
 else if (reelBtn) reelBtn.hidden = true;
 
 /* trim every video: skip the opening montage, and never show the outro / contact card.
@@ -124,53 +134,61 @@ $$(".bar__nav a,.bar__contact,.btn,.foot nav a,.lightbox__close").forEach((a) =>
   if (sup) a.appendChild(sup);
 });
 
-/* ---------- film grid (archive) ---------- */
-const grid = $("#filmGrid");
-let num = 0;
-films.forEach((f, i) => {
-  if (f.featured || f.reel) return;
-  const c = document.createElement("button");
-  c.type = "button"; c.className = "card"; c.dataset.view = "PLAY"; c.dataset.project = f.project;
-  c.setAttribute("aria-label", `Play ${f.client} ${f.room}`);
-  c.innerHTML = `<div class="card__media"><img src="${esc(f.poster)}" alt="${esc(f.client)}, ${esc(f.room)}" loading="lazy" width="900" height="1600"><video src="${esc(f.src)}" muted loop playsinline preload="none"></video><span class="card__num">${String(++num).padStart(2, "0")}</span></div><div class="card__body"><span>${esc(f.client)}</span><span class="card__room">${esc(f.room)}</span></div>`;
-  grid.appendChild(c);
-  const v = $("video", c);
-  const on = () => { if (reduced) return; c.classList.add("is-playing"); v.play().catch(() => {}); };
-  const off = () => { c.classList.remove("is-playing"); v.pause(); v.currentTime = 0; };
-  c.addEventListener("mouseenter", on); c.addEventListener("mouseleave", off);
-  c.addEventListener("focus", on); c.addEventListener("blur", off);
-  c.addEventListener("click", () => openBox(i));
-  if (fine && !reduced) {
-    c.addEventListener("mousemove", (e) => { const r = c.getBoundingClientRect(); c.classList.add("tilting"); c.style.transform = `perspective(900px) rotateY(${((e.clientX - r.left) / r.width - .5) * 9}deg) rotateX(${-((e.clientY - r.top) / r.height - .5) * 9}deg) translateY(-4px)`; });
-    c.addEventListener("mouseleave", () => { c.classList.remove("tilting"); c.style.transform = ""; });
-  }
-});
-/* client filter: each client is a project (counts every film, featured ones too) */
-const filters = $("#filters"), moreCount = $("#moreCount");
-const setCount = (n, who) => { if (moreCount) moreCount.textContent = `${n} film${n === 1 ? "" : "s"} · ${who}`; };
-if (filters && SITE.projects.length > 1) {
-  const chips = [{ label: "All clients", pi: -1, n: workFilms.length }, ...SITE.projects.map((p, pi) => ({ label: p.client, pi, n: (p.films || []).length }))];
-  filters.innerHTML = chips.map((c) => `<button type="button" class="chip${c.pi < 0 ? " is-on" : ""}" data-pi="${c.pi}" aria-pressed="${c.pi < 0}">${esc(c.label)}<sup>${c.n}</sup></button>`).join("");
-  filters.addEventListener("click", (e) => {
-    const b = e.target.closest(".chip"); if (!b) return;
-    const pi = +b.dataset.pi;
-    $$(".chip", filters).forEach((x) => { x.classList.toggle("is-on", x === b); x.setAttribute("aria-pressed", String(x === b)); });
-    $$(".card", grid).forEach((c) => (c.hidden = pi >= 0 && +c.dataset.project !== pi));
-    const shown = $$(".card", grid).filter((c) => !c.hidden).length;
-    $("#filmEmpty")?.remove();
-    if (pi >= 0 && !shown) grid.insertAdjacentHTML("beforeend", `<p class="grid__empty mono" id="filmEmpty">This client's films are featured above.</p>`);
-    setCount(pi < 0 ? workFilms.length : SITE.projects[pi].films.length, pi < 0 ? "all clients" : SITE.projects[pi].client);
+/* ---------- archive: one row per client, films side by side in a sliding track ---------- */
+const shelves = $("#shelves"), filters = $("#filters"), moreCount = $("#moreCount");
+const rows = [];
+SITE.projects.forEach((p, pi) => {
+  const list = films.map((f, i) => ({ f, i })).filter((x) => x.f.project === pi && !x.f.reel);
+  if (!list.length || !shelves) return;
+  const ys = [...new Set(list.map((x) => x.f.year).filter(Boolean))].sort();
+  const yr = ys.length > 1 ? `${ys[0]}–${ys[ys.length - 1]}` : (ys[0] || "");
+  const row = document.createElement("section");
+  row.className = "shelf"; row.id = "client-" + pi; row.setAttribute("aria-label", p.client);
+  row.innerHTML = `<div class="shelf__info">
+      <span class="mono shelf__no">${pad2(rows.length + 1)}</span>
+      <h3>${esc(p.client)}</h3>
+      <p class="mono">${list.length} film${list.length === 1 ? "" : "s"}${yr ? " · " + esc(yr) : ""}</p>
+      <div class="shelf__nav"><button type="button" class="shelf__btn" data-dir="-1" aria-label="Previous films">←</button><button type="button" class="shelf__btn" data-dir="1" aria-label="Next films">→</button></div>
+    </div>
+    <div class="shelf__track">${list.map(({ f, i }, k) => `<button type="button" class="film" data-i="${i}" data-view="PLAY" aria-label="Play ${esc(p.client)}, ${esc(f.room)}">
+        <span class="film__media"><img src="${esc(thumb(f))}" alt="" loading="lazy" width="540" height="960"><video data-src="${esc(prev(f))}" muted loop playsinline preload="none"></video>${f.featured ? '<em class="mono">Featured</em>' : ""}</span>
+        <span class="film__room">${esc(f.room)}</span>
+        <span class="mono film__no">${pad2(k + 1)} / ${pad2(list.length)}</span>
+      </button>`).join("")}</div>`;
+  shelves.appendChild(row);
+  rows.push({ row, p, n: list.length });
+
+  const track = $(".shelf__track", row), btns = $$(".shelf__btn", row);
+  const sync = () => {
+    const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    btns[0].disabled = track.scrollLeft <= 4; btns[1].disabled = end;
+    row.classList.toggle("is-end", end); row.classList.toggle("is-short", track.scrollWidth <= track.clientWidth + 4);
+  };
+  btns.forEach((b) => b.addEventListener("click", () => track.scrollBy({ left: +b.dataset.dir * track.clientWidth * .8, behavior: "smooth" })));
+  track.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
+  addEventListener("resize", sync); sync();
+
+  $$(".film", row).forEach((c) => {
+    const v = $("video", c);
+    const on = () => { if (reduced || !fine) return; if (!v.src) v.src = v.dataset.src; c.classList.add("is-playing"); v.play().catch(() => {}); };
+    const off = () => { c.classList.remove("is-playing"); v.pause(); };
+    c.addEventListener("mouseenter", on); c.addEventListener("mouseleave", off);
+    c.addEventListener("focus", on); c.addEventListener("blur", off);
+    c.addEventListener("click", () => openBox(+c.dataset.i));
   });
+});
+/* client index: jumps to that client's row */
+if (filters && rows.length > 1) {
+  filters.innerHTML = rows.map(({ row, p, n }) => `<a class="chip" href="#${row.id}">${esc(p.client)}<sup>${n}</sup></a>`).join("");
 }
-setCount(workFilms.length, SITE.projects.length === 1 ? SITE.projects[0].client : "all clients");
-$$(".card").forEach((c, i) => { c.style.transitionDelay = (i % 3) * 110 + "ms"; setTimeout(() => (c.style.transitionDelay = ""), 2200 + i * 80); });
+if (moreCount) moreCount.textContent = `${workFilms.length} films · ${rows.length} clients`;
 
 /* ---------- lightbox ---------- */
 const box = $("#lightbox"), bv = $("#lightboxVideo"), bc = $("#lightboxClient"), bt = $("#lightboxTitle"), bx = $("#lightboxClose");
 let lastF = null;
 function openBox(i) {
   const f = films[i]; lastF = document.activeElement;
-  bc.textContent = f.client; bt.textContent = f.room; bv.src = f.src; bv.poster = f.poster;
+  bc.textContent = f.client; bt.textContent = f.room; bv.poster = thumb(f); bv.src = f.src;
   box.classList.add("is-open"); box.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; document.body.classList.add("lb-open");
   bv.play().catch(() => {}); bx.focus();
 }
@@ -182,9 +200,11 @@ bx.addEventListener("click", closeBox);
 box.addEventListener("click", (e) => { if (e.target === box) closeBox(); });
 addEventListener("keydown", (e) => { if (e.key === "Escape" && box.classList.contains("is-open")) closeBox(); });
 $$("[data-open]").forEach((b) => b.addEventListener("click", () => openBox(+b.dataset.open)));
+/* buttons that name a film by its file, so they never point at the wrong one */
+$$("[data-src]:not(video)").forEach((b) => b.addEventListener("click", () => { const i = films.findIndex((f) => f.src === b.dataset.src); if (i >= 0) openBox(i); }));
 $$(".feat").forEach((f) => f.addEventListener("click", (e) => { if (!e.target.closest("button")) openBox(+f.dataset.i); }));
 
-$$("video").forEach(trimVideo);
+trimVideo(bv); /* previews are already trimmed; only the full film in the lightbox needs it */
 
 /* ---------- clock, counters ---------- */
 const clock = $("#clock");
@@ -199,12 +219,16 @@ $$("[data-count]").forEach((el) => ioC.observe(el));
 
 /* ---------- reveal observers ---------- */
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: .18 });
-$$(".row,.bc,.card,[data-spell],.proof__title,.proc__title,.why__title,.book__title,.more__head h2,.feat__title,.step").forEach((el) => io.observe(el));
+$$(".row,.bc,.shelf,[data-spell],.proof__title,.proc__title,.why__title,.book__title,.more__head h2,.feat__title,.step").forEach((el) => io.observe(el));
 $$(".plus").forEach((ul) => $$("li", ul).forEach((li, i) => li.style.setProperty("--n", i)));
 $$(".bc").forEach((b, i) => (b.style.transitionDelay = (i % 3) * 120 + "ms"));
 
 /* feature videos play only in view */
-const ioV = new IntersectionObserver((es) => es.forEach((e) => { const v = $("video", e.target); if (!v) return; if (e.isIntersecting && e.intersectionRatio > .5) v.play().catch(() => {}); else v.pause(); }), { threshold: [0, .5, .8] });
+const ioV = new IntersectionObserver((es) => es.forEach((e) => {
+  const v = $("video", e.target); if (!v || reduced) return;
+  if (e.isIntersecting && e.intersectionRatio > .5) { if (!v.getAttribute("src") && v.dataset.src) v.src = v.dataset.src; v.play().catch(() => {}); }
+  else v.pause();
+}), { threshold: [0, .5, .8] });
 $$(".feat,.reel").forEach((f) => ioV.observe(f));
 
 /* ---------- cursor ---------- */
@@ -240,43 +264,8 @@ const bar = $("#bar"), burger = $("#burger");
 burger.addEventListener("click", () => { const o = bar.classList.toggle("is-open"); burger.setAttribute("aria-expanded", String(o)); });
 $$(".bar__nav a,.bar__contact").forEach((a) => a.addEventListener("click", () => { bar.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); }));
 
-/* ---------- smooth scroll: Lenis settings read from the reference bundle ----------
-   duration 1.4s (intensity 14 / 10), easing t => min(1, 1.001 - 2^(-10t)), wheelMultiplier 1,
-   smoothWheel on, touch stays native (syncTouch false), anchors on. Each wheel tick restarts the
-   animation from the current animated value toward the accumulated target, as Lenis does. */
-if (!reduced) {
-  const html = document.documentElement;
-  html.style.scrollBehavior = "auto";
-  const DUR = 1400, ease = (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t));
-  const max = () => Math.max(0, html.scrollHeight - innerHeight);
-  const clamp = (v) => Math.max(0, Math.min(max(), v));
-  let cur = scrollY, target = scrollY, from = scrollY, t0 = 0, raf = 0, mine = false;
-  const step = (now) => {
-    const p = Math.min(1, (now - t0) / DUR);
-    cur = p >= 1 ? target : from + (target - from) * ease(p);
-    mine = true; scrollTo(0, cur); mine = false;
-    raf = p < 1 ? requestAnimationFrame(step) : 0;
-  };
-  const run = (to) => { target = clamp(to); from = cur; t0 = performance.now(); if (!raf) raf = requestAnimationFrame(step); };
-  addEventListener("wheel", (e) => {
-    if (e.ctrlKey || e.defaultPrevented || document.body.classList.contains("lb-open")) return;
-    if (e.target.closest && e.target.closest("video[controls],[data-lenis-prevent]")) return;
-    const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
-    if (!dy) return;
-    e.preventDefault();
-    if (!raf) { cur = target = scrollY; }
-    run(target + dy);
-  }, { passive: false });
-  addEventListener("scroll", () => { if (!mine && !raf) cur = target = from = scrollY; }, { passive: true });
-  document.addEventListener("click", (e) => {
-    const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
-    const id = a.getAttribute("href").slice(1), el = id && document.getElementById(id);
-    if (id && !el) return;
-    e.preventDefault();
-    if (!raf) cur = scrollY;
-    run(el ? el.getBoundingClientRect().top + scrollY - (id === "top" ? 0 : 44) : 0);
-  });
-}
+/* ---------- scrolling: native wheel/trackpad (no hijacking, which made the page feel heavy);
+   in-page links glide with the browser's own smooth scroll (see scroll-padding in s2.css). */
 
 /* ---------- scroll loop ---------- */
 const heroBg = $(".hero__bg"), heroWord = $(".hero__word"), giant = $("#svcGiant"), badge = $("#badge"), track = $(".ticker__track"), footWord = $(".foot__word");
