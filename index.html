@@ -19,7 +19,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fragment+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="s2.css?v=17" />
+<link rel="stylesheet" href="s2.css?v=18" />
+<script>try{var m=localStorage.getItem("mood");if(m==="light"||m==="dark")document.documentElement.setAttribute("data-theme",m)}catch(e){}</script>
 </head>
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -32,6 +33,10 @@
     <a href="#services">Services<sup>4</sup></a>
   </nav>
   <a class="bar__contact" href="#contact">Contact</a>
+  <button type="button" class="bar__mood" id="moodBtn" aria-label="Switch between day and night mood" title="Day / night">
+    <svg class="i-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="i-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+  </button>
   <button class="bar__burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
 </header>
 
@@ -245,16 +250,25 @@
 
 <!-- WHY -->
 <section class="why" id="why">
-  <p class="mono spaced" data-spell>Why work with me</p>
-  <h2 class="why__title">Designed to make <br>your life easier</h2>
-  <p class="proc__lede proc__lede--dark"><i></i>Clear process, quick reviews and a clean file at the end.</p>
-  <div class="bento">
-    <div class="bc bc--a"><p class="small">I listen.<br>I imagine.<br>I film.</p><div class="dots"><b></b><b></b><b></b></div><p class="bc__cap">Ideas <span>that start with you</span></p></div>
-    <div class="bc bc--b"><div class="bc__top"><h4>Client satisfaction</h4><span class="acc">5 / 5</span></div><ul class="chips"><li><b>9:16</b> and wide cuts</li><li><b>24h</b> reply on messages</li><li><b>1</b> person, start to finish</li><li><b>∞</b> revisions until right</li></ul><p class="bc__cap">Built from real client work.</p></div>
-    <div class="bc bc--c"><p class="small">Nothing reused, nothing templated.<br>Every project starts fresh.</p><div class="spin" aria-hidden="true"><img src="logo.png" alt="" /></div><p class="bc__cap"><span>Custom work</span> from day one.</p></div>
-    <div class="bc bc--d"><h4>Formats</h4><p>Vertical for reels and stories, wide for websites and presentations, and short loops for social.</p><ul class="tagrow"><li>9:16</li><li>16:9</li><li>1:1</li><li>Loops</li></ul></div>
-    <div class="bc bc--e"><h4>Built for the long run</h4><p>With you beyond the first film.</p><ul class="plus plus--dark"><li>New cuts as you grow</li><li>Long-term partnership</li><li>Fresh rooms, same look</li></ul></div>
-    <div class="bc bc--f"><h4>Quick intro call, no strings attached.</h4><p>Let’s chat, or just say hello.</p><a class="btn btn--accent" href="https://www.basmaelmogy.com/contact-us" target="_blank" rel="noopener">Book a call</a></div>
+  <div class="why__grid">
+  <div class="why__side">
+    <p class="mono spaced" data-spell>Why work with me</p>
+    <h2 class="why__title">Designed to make <br>your life easier</h2>
+    <p class="why__lede">Studios hand me drawings and renders. They get back films that are ready to post, present and sell, without chasing anyone.</p>
+    <a class="btn btn--accent" href="#contact">Start a project</a>
+  </div>
+  <ol class="why__list">
+    <li class="why__item"><span class="mono why__no">01</span><div><h3>One person, start to finish</h3><p>You brief me, I storyboard, animate, cut and grade. Nothing is handed off halfway, so nothing gets lost between people.</p></div><b class="why__fig">1<small class="mono">point of contact</small></b></li>
+    <li class="why__item"><span class="mono why__no">02</span><div><h3>Replies within a day</h3><p>Clear messages and quick review rounds, so a film never stalls waiting for an answer.</p></div><b class="why__fig">24h<small class="mono">reply time</small></b></li>
+    <li class="why__item"><span class="mono why__no">03</span><div><h3>Every format in one delivery</h3><p>Vertical for reels and stories, wide for websites and presentations, square for feeds. All cut from the same film.</p></div><b class="why__fig">3<small class="mono">formats</small></b></li>
+    <li class="why__item"><span class="mono why__no">04</span><div><h3>Revisions until it is right</h3><p>Notes are part of the work. We keep going until the room on screen feels like the room you designed.</p></div><b class="why__fig">∞<small class="mono">rounds</small></b></li>
+    <li class="why__item"><span class="mono why__no">05</span><div><h3>One look across every project</h3><p>New rooms, same grade and pacing, so your feed and portfolio read like one studio.</p></div><b class="why__fig">73<small class="mono">films so far</small></b></li>
+  </ol>
+  </div>
+  <div class="why__formats" aria-label="Delivery formats">
+    <figure class="fmt fmt--v"><img src="a1.jpg" alt="" loading="lazy"><figcaption class="mono"><b>9:16</b> Reels &amp; stories</figcaption></figure>
+    <figure class="fmt fmt--w"><img src="hero/f5.jpg" alt="" loading="lazy"><figcaption class="mono"><b>16:9</b> Websites &amp; presentations</figcaption></figure>
+    <figure class="fmt fmt--s"><img src="m2.jpg" alt="" loading="lazy"><figcaption class="mono"><b>1:1</b> Feed posts</figcaption></figure>
   </div>
 </section>
 
@@ -294,9 +308,10 @@
   </div>
 </div>
 
-<script src="projects.js?v=17"></script>
-<script src="motion.js?v=17"></script>
-<script src="s2.js?v=17"></script>
-<script src="fx.js?v=17"></script>
+<script src="projects.js?v=18"></script>
+<script src="motion.js?v=18"></script>
+<script src="s2.js?v=18"></script>
+<script src="fx.js?v=18"></script>
+<script src="mood.js?v=18"></script>
 </body>
 </html>

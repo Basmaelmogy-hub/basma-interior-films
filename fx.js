@@ -38,7 +38,7 @@
   add(".proof__lede,.proc__lede,.book__lede,.more__intro,.proc__big p,.studio__body p,.case__txt", { opacity: OP, y: 140 }, () => heavy(.5));
   add(".proof__lede i,.proc__lede i", { x: -100 }, () => tw(0, 1, E.line));
   add(".stats li", { opacity: OP }, () => tw(.8, .6, E.pop));
-  add(".card,.bc,.step,.row,.book__list li,.studio__facts li", { opacity: OP, y: 40 }, (i, el) => sp(.2 + (([...el.parentElement.children].indexOf(el)) % 3) * .1, 1));
+  add(".card,.bc,.step,.row,.book__list li,.studio__facts li,.why__item,.fmt", { opacity: OP, y: 40 }, (i, el) => sp(.2 + (([...el.parentElement.children].indexOf(el)) % 3) * .1, 1));
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return; io.unobserve(e.target);
     const j = jobs.find((x) => x[0] === e.target); if (j) run(j[0], j[2], j[1]);
