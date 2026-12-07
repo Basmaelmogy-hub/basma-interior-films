@@ -11,9 +11,9 @@ SITE.projects.forEach((p, pi) => (p.films || []).forEach((f) => films.push({ ...
 if (SITE.showreel) films.push({ ...SITE.showreel, client: "Showreel", room: SITE.showreel.title || "", reel: true });
 const reelIndex = films.findIndex((f) => f.reel);
 const workFilms = films.filter((f) => !f.reel);
-/* light versions: t/ = small poster, p/ = short silent preview (already trimmed), b/ = pre-blurred backdrop.
-   The full file is only loaded in the lightbox. */
-const thumb = (f) => "t/" + (f.poster || "");
+/* posters are the full-size stills; p/ holds full-resolution silent previews (already trimmed)
+   for hover and small autoplay boxes. Big players and the lightbox use the original film. */
+const thumb = (f) => f.poster || "";
 const prev = (f) => "p/" + f.src;
 const pad2 = (n) => String(n).padStart(2, "0");
 
@@ -47,8 +47,8 @@ films.forEach((f, i) => {
   const a = document.createElement("article");
   a.className = "feat"; a.dataset.i = i; a.dataset.view = "VIEW";
   const title = f.client.length > 10 ? esc(f.client).replace(" ", "<br>") : esc(f.client);
-  a.innerHTML = `<img class="feat__blur" src="${esc(f.featured.blur ? "b/" + f.featured.blur : thumb(f))}" alt="" loading="lazy" />
-    <div class="feat__film"><video data-src="${esc(prev(f))}" poster="${esc(thumb(f))}" muted loop playsinline preload="none"></video></div>
+  a.innerHTML = `<img class="feat__blur" src="${esc(f.featured.blur || f.poster)}" alt="" loading="lazy" />
+    <div class="feat__film"><video data-src="${esc(prev(f))}" poster="${esc(f.featured.blur || f.poster)}" muted loop playsinline preload="none"></video></div>
     <ul class="feat__meta mono">${(f.featured.tags || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
     <p class="feat__yr mono">YR/<br>${esc(f.year || "")}</p>
     <h3 class="feat__title">${title}<small class="mono">${esc(f.room)} · Interior film</small></h3>
@@ -134,54 +134,52 @@ $$(".bar__nav a,.bar__contact,.btn,.foot nav a,.lightbox__close").forEach((a) =>
   if (sup) a.appendChild(sup);
 });
 
-/* ---------- archive: one row per client, films side by side in a sliding track ---------- */
-const shelves = $("#shelves"), filters = $("#filters"), moreCount = $("#moreCount");
-const rows = [];
-SITE.projects.forEach((p, pi) => {
-  const list = films.map((f, i) => ({ f, i })).filter((x) => x.f.project === pi && !x.f.reel);
-  if (!list.length || !shelves) return;
-  const ys = [...new Set(list.map((x) => x.f.year).filter(Boolean))].sort();
-  const yr = ys.length > 1 ? `${ys[0]}–${ys[ys.length - 1]}` : (ys[0] || "");
-  const row = document.createElement("section");
-  row.className = "shelf"; row.id = "client-" + pi; row.setAttribute("aria-label", p.client);
-  row.innerHTML = `<div class="shelf__info">
-      <span class="mono shelf__no">${pad2(rows.length + 1)}</span>
-      <h3>${esc(p.client)}</h3>
-      <p class="mono">${list.length} film${list.length === 1 ? "" : "s"}${yr ? " · " + esc(yr) : ""}</p>
-      <div class="shelf__nav"><button type="button" class="shelf__btn" data-dir="-1" aria-label="Previous films">←</button><button type="button" class="shelf__btn" data-dir="1" aria-label="Next films">→</button></div>
-    </div>
-    <div class="shelf__track">${list.map(({ f, i }, k) => `<button type="button" class="film" data-i="${i}" data-view="PLAY" aria-label="Play ${esc(p.client)}, ${esc(f.room)}">
-        <span class="film__media"><img src="${esc(thumb(f))}" alt="" loading="lazy" width="540" height="960"><video data-src="${esc(prev(f))}" muted loop playsinline preload="none"></video>${f.featured ? '<em class="mono">Featured</em>' : ""}</span>
-        <span class="film__room">${esc(f.room)}</span>
-        <span class="mono film__no">${pad2(k + 1)} / ${pad2(list.length)}</span>
-      </button>`).join("")}</div>`;
-  shelves.appendChild(row);
-  rows.push({ row, p, n: list.length });
-
-  const track = $(".shelf__track", row), btns = $$(".shelf__btn", row);
-  const sync = () => {
-    const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-    btns[0].disabled = track.scrollLeft <= 4; btns[1].disabled = end;
-    row.classList.toggle("is-end", end); row.classList.toggle("is-short", track.scrollWidth <= track.clientWidth + 4);
-  };
-  btns.forEach((b) => b.addEventListener("click", () => track.scrollBy({ left: +b.dataset.dir * track.clientWidth * .8, behavior: "smooth" })));
-  track.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
-  addEventListener("resize", sync); sync();
-
-  $$(".film", row).forEach((c) => {
-    const v = $("video", c);
-    const on = () => { if (reduced || !fine) return; if (!v.src) v.src = v.dataset.src; c.classList.add("is-playing"); v.play().catch(() => {}); };
-    const off = () => { c.classList.remove("is-playing"); v.pause(); };
-    c.addEventListener("mouseenter", on); c.addEventListener("mouseleave", off);
-    c.addEventListener("focus", on); c.addEventListener("blur", off);
-    c.addEventListener("click", () => openBox(+c.dataset.i));
-  });
+/* ---------- archive: the whole body of work as one wall, filterable by client ---------- */
+const wall = $("#wall"), filters = $("#filters"), moreCount = $("#moreCount");
+const clientsWithFilms = SITE.projects.map((p, pi) => ({ p, pi, n: workFilms.filter((f) => f.project === pi).length })).filter((c) => c.n);
+const allYears = [...new Set(workFilms.map((f) => f.year).filter(Boolean))].sort();
+const statLine = $("#moreStats");
+if (statLine) statLine.innerHTML = `<li><b>${stats.films}</b><span class="mono">films delivered</span></li><li><b>${stats.clients}</b><span class="mono">studios &amp; clients</span></li><li><b>${workFilms.length}</b><span class="mono">on show here</span></li><li><b>${allYears.length > 1 ? allYears[0] + "–" + String(allYears[allYears.length - 1]).slice(-2) : allYears[0] || ""}</b><span class="mono">years</span></li>`;
+let wn = 0;
+films.forEach((f, i) => {
+  if (f.reel || !wall) return;
+  const t = document.createElement("button");
+  t.type = "button"; t.className = "tile"; t.dataset.view = "PLAY"; t.dataset.project = f.project; t.dataset.i = i;
+  t.setAttribute("aria-label", `Play ${f.client}, ${f.room}`);
+  t.innerHTML = `<span class="tile__media"><img src="${esc(thumb(f))}" alt="" loading="lazy" width="1080" height="1920"><video data-src="${esc(prev(f))}" muted loop playsinline preload="none"></video></span>
+    <span class="tile__no mono">${pad2(++wn)}</span>${f.featured ? '<em class="tile__tag mono">Featured</em>' : ""}
+    <span class="tile__cap"><b>${esc(f.room)}</b><i class="mono">${esc(f.client)}${f.year ? " · " + esc(f.year) : ""}</i></span>
+    <span class="tile__play" aria-hidden="true"></span>`;
+  wall.appendChild(t);
+  const v = $("video", t);
+  const on = () => { if (reduced || !fine) return; if (!v.getAttribute("src")) v.src = v.dataset.src; t.classList.add("is-playing"); v.play().catch(() => {}); };
+  const off = () => { t.classList.remove("is-playing"); v.pause(); };
+  t.addEventListener("mouseenter", on); t.addEventListener("mouseleave", off);
+  t.addEventListener("focus", on); t.addEventListener("blur", off);
+  t.addEventListener("click", () => openBox(i));
 });
-/* client index: jumps to that client's row */
-if (filters && rows.length > 1) {
-  filters.innerHTML = rows.map(({ row, p, n }) => `<a class="chip" href="#${row.id}">${esc(p.client)}<sup>${n}</sup></a>`).join("");
+/* closing tile: the films that are not on the site */
+const unseen = Math.max(0, stats.films - workFilms.length);
+if (wall && unseen) wall.insertAdjacentHTML("beforeend", `<a class="tile tile--more" href="#contact"><span class="tile__big">+${unseen}</span><span class="tile__moretxt">more films delivered for studios and private clients</span><span class="mono tile__morecta">Ask for the full reel →</span></a>`);
+
+const setCount = (n, who) => { if (moreCount) moreCount.textContent = `${n} film${n === 1 ? "" : "s"} · ${who}`; };
+if (filters && clientsWithFilms.length > 1) {
+  const chips = [{ label: "All work", pi: -1, n: workFilms.length }, ...clientsWithFilms.map((c) => ({ label: c.p.client, pi: c.pi, n: c.n }))];
+  filters.innerHTML = chips.map((c) => `<button type="button" class="chip${c.pi < 0 ? " is-on" : ""}" data-pi="${c.pi}" aria-pressed="${c.pi < 0}">${esc(c.label)}<sup>${c.n}</sup></button>`).join("");
+  filters.addEventListener("click", (e) => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    const pi = +b.dataset.pi;
+    $$(".chip", filters).forEach((x) => { x.classList.toggle("is-on", x === b); x.setAttribute("aria-pressed", String(x === b)); });
+    wall.classList.add("is-switching");
+    setTimeout(() => {
+      $$(".tile", wall).forEach((t) => (t.hidden = t.classList.contains("tile--more") ? pi >= 0 : (pi >= 0 && +t.dataset.project !== pi)));
+      wall.classList.remove("is-switching");
+    }, 180);
+    const c = clientsWithFilms.find((x) => x.pi === pi);
+    setCount(c ? c.n : workFilms.length, c ? c.p.client : `${clientsWithFilms.length} clients`);
+  });
 }
-if (moreCount) moreCount.textContent = `${workFilms.length} films · ${rows.length} clients`;
+setCount(workFilms.length, `${clientsWithFilms.length} clients`);
 
 /* ---------- lightbox ---------- */
 const box = $("#lightbox"), bv = $("#lightboxVideo"), bc = $("#lightboxClient"), bt = $("#lightboxTitle"), bx = $("#lightboxClose");
@@ -219,7 +217,7 @@ $$("[data-count]").forEach((el) => ioC.observe(el));
 
 /* ---------- reveal observers ---------- */
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: .18 });
-$$(".row,.bc,.shelf,[data-spell],.proof__title,.proc__title,.why__title,.book__title,.more__head h2,.feat__title,.step").forEach((el) => io.observe(el));
+$$(".row,.bc,.tile,[data-spell],.proof__title,.proc__title,.why__title,.book__title,.more__head h2,.feat__title,.step").forEach((el) => io.observe(el));
 $$(".plus").forEach((ul) => $$("li", ul).forEach((li, i) => li.style.setProperty("--n", i)));
 $$(".bc").forEach((b, i) => (b.style.transitionDelay = (i % 3) * 120 + "ms"));
 

@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fragment+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="s2.css?v=15" />
+<link rel="stylesheet" href="s2.css?v=16" />
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -88,10 +88,11 @@
   <div class="more__head">
     <p class="mono">//  More films</p>
     <h2>From the archive</h2>
-    <p class="more__intro">Every film, grouped by client. Slide a row to see the rooms, hover to preview, click to watch.</p>
-    <nav class="filters" id="filters" aria-label="Jump to a client"></nav>
+    <p class="more__intro">Every room on this site, in one place. Hover to preview, click to watch, or pick a studio to see its project.</p>
+    <ul class="more__stats" id="moreStats"></ul>
+    <div class="filters" id="filters" aria-label="Filter by client"></div>
   </div>
-  <div class="shelves" id="shelves"></div>
+  <div class="wall" id="wall"></div>
   <div class="more__foot">
     <span class="mono" id="moreCount">restaurants, majlis, bedrooms, terraces</span>
     <a class="btn btn--accent" href="https://www.basmaelmogy.com/contact-us" target="_blank" rel="noopener">Book a call</a>
@@ -123,10 +124,10 @@
   </div>
   <div class="svc__wrap">
     <div class="svc__stage" aria-hidden="true">
-      <video src="p/a3.mp4" poster="t/a3.jpg" muted loop playsinline preload="none" class="is-on"></video>
-      <video src="p/f9.mp4" poster="t/f9.jpg" muted loop playsinline preload="none"></video>
-      <video src="p/a6.mp4" poster="t/a6.jpg" muted loop playsinline preload="none"></video>
-      <video src="p/a7.mp4" poster="t/a7.jpg" muted loop playsinline preload="none"></video>
+      <video src="p/a3.mp4" poster="a3.jpg" muted loop playsinline preload="none" class="is-on"></video>
+      <video src="p/f9.mp4" poster="f9.jpg" muted loop playsinline preload="none"></video>
+      <video src="p/a6.mp4" poster="a6.jpg" muted loop playsinline preload="none"></video>
+      <video src="p/a7.mp4" poster="a7.jpg" muted loop playsinline preload="none"></video>
       <span class="svc__count mono"><b id="svcNo">01</b> / 04</span>
       <span class="svc__label mono" id="svcLabel">Interiors</span>
     </div>
@@ -139,7 +140,7 @@
         <span class="sv__icon" aria-hidden="true"></span>
       </button>
       <div class="sv__more" id="sv0"><div class="sv__inner">
-        <img class="sv__thumb" src="t/a3.jpg" alt="" loading="lazy" />
+        <img class="sv__thumb" src="a3.jpg" alt="" loading="lazy" />
         <p class="sv__desc">Renders and finished rooms turned into films that sell the design before anyone walks in.</p>
         <ul class="sv__tags"><li>Room walkthroughs</li><li>Material and light studies</li><li>Before and after reveals</li><li>Vertical and wide cuts</li><li>Social versions</li></ul>
         <p class="sv__for mono"><span>Best for</span>Interior design companies, architects, homeowners</p>
@@ -153,7 +154,7 @@
         <span class="sv__icon" aria-hidden="true"></span>
       </button>
       <div class="sv__more" id="sv1"><div class="sv__inner">
-        <img class="sv__thumb" src="t/f9.jpg" alt="" loading="lazy" />
+        <img class="sv__thumb" src="f9.jpg" alt="" loading="lazy" />
         <p class="sv__desc">Facades, villas, terraces and gardens shown in their best hour of light.</p>
         <ul class="sv__tags"><li>Facade and villa reveals</li><li>Terrace and garden films</li><li>Landscape walkthroughs</li><li>Day to night moods</li><li>Slow aerial camera</li></ul>
         <p class="sv__for mono"><span>Best for</span>Landscape studios, developers, real estate</p>
@@ -167,7 +168,7 @@
         <span class="sv__icon" aria-hidden="true"></span>
       </button>
       <div class="sv__more" id="sv2"><div class="sv__inner">
-        <img class="sv__thumb" src="t/a6.jpg" alt="" loading="lazy" />
+        <img class="sv__thumb" src="a6.jpg" alt="" loading="lazy" />
         <p class="sv__desc">Motion, edit and grade in one place, so every cut feels like your studio.</p>
         <ul class="sv__tags"><li>Motion graphics and titles</li><li>Editing and pacing</li><li>Colour grading</li><li>Logo and brand animation</li><li>Reels, stories and ads</li></ul>
         <p class="sv__for mono"><span>Best for</span>Studios that post weekly and need one steady hand</p>
@@ -181,7 +182,7 @@
         <span class="sv__icon" aria-hidden="true"></span>
       </button>
       <div class="sv__more" id="sv3"><div class="sv__inner">
-        <img class="sv__thumb" src="t/a7.jpg" alt="" loading="lazy" />
+        <img class="sv__thumb" src="a7.jpg" alt="" loading="lazy" />
         <p class="sv__desc">Visuals that match the quality of the spaces you design.</p>
         <ul class="sv__tags"><li>Social posts and carousels</li><li>Presentations and portfolios</li><li>Mood and design boards</li><li>Brand visuals</li><li>Covers and thumbnails</li></ul>
         <p class="sv__for mono"><span>Best for</span>Design brands building their look online</p>
@@ -232,7 +233,7 @@
     <div class="step"><em class="mono">//04</em><p class="mono spaced" data-spell>Deliver</p><p>Vertical and wide cuts, social versions, and revisions until it is right.</p></div>
   </div>
   <div class="proc__case">
-    <button class="case__film" data-src="f1.mp4" data-view="PLAY" aria-label="Play Mr Nader living room film"><img src="t/f1.jpg" alt="" loading="lazy" /><span class="mono">Mr Nader</span></button>
+    <button class="case__film" data-src="f1.mp4" data-view="PLAY" aria-label="Play Mr Nader living room film"><img src="f1.jpg" alt="" loading="lazy" /><span class="mono">Mr Nader</span></button>
     <p class="case__txt">Step inside one of the projects. From first brief to the finished film, see what makes the work different.</p>
     <div class="case__cta"><h3>The process in motion</h3><p>A real project where drawings, light and camera lined up as they do today.</p><button class="btn btn--accent" data-src="f1.mp4">Watch the film</button></div>
   </div>
@@ -289,9 +290,9 @@
   </div>
 </div>
 
-<script src="projects.js?v=15"></script>
-<script src="motion.js?v=15"></script>
-<script src="s2.js?v=15"></script>
-<script src="fx.js?v=15"></script>
+<script src="projects.js?v=16"></script>
+<script src="motion.js?v=16"></script>
+<script src="s2.js?v=16"></script>
+<script src="fx.js?v=16"></script>
 </body>
 </html>
