@@ -15,7 +15,7 @@
    ===================================================================== */
 window.SITE = {
   /* numbers shown in the hero and the "proof" section */
-  stats: { films: 68, clients: 8, years: 5 },
+  stats: { films: 73, clients: 9, years: 5 },
 
   /* the small "Showreel" box in the hero opens this video */
   showreel: { src: "a6.mp4", poster: "a6.jpg", title: "2025 recap" },
@@ -39,6 +39,18 @@ window.SITE = {
         { room: "2025 recap", src: "a6.mp4", poster: "a6.jpg", year: 2025 },
         { room: "Dining room post I", src: "a7.mp4", poster: "a7.jpg", year: 2025 },
         { room: "Dining room post II", src: "a8.mp4", poster: "a8.jpg", year: 2025 }
+      ]
+    },
+    {
+      /* outros already cut out of these files */
+      client: "Mostafa Abdelbaky",
+      year: 2025,
+      films: [
+        { room: "Bedroom moods", src: "m1.mp4", poster: "m1.jpg" },
+        { room: "Master bedroom & dressing", src: "m2.mp4", poster: "m2.jpg" },
+        { room: "Marble bathroom", src: "m3.mp4", poster: "m3.jpg" },
+        { room: "Girls' bedroom", src: "m4.mp4", poster: "m4.jpg" },
+        { room: "Kids' room, design to reality", src: "m5.mp4", poster: "m5.jpg", year: 2026 }
       ]
     },
     {
