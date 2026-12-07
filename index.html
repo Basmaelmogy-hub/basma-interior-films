@@ -19,10 +19,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fragment+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="s2.css?v=16" />
+<link rel="stylesheet" href="s2.css?v=17" />
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="bar" id="bar">
@@ -88,11 +87,16 @@
   <div class="more__head">
     <p class="mono">//  More films</p>
     <h2>From the archive</h2>
-    <p class="more__intro">Every room on this site, in one place. Hover to preview, click to watch, or pick a studio to see its project.</p>
+    <p class="more__intro">Every film, listed by studio. Move along the list to preview a room, click to watch it in full.</p>
     <ul class="more__stats" id="moreStats"></ul>
-    <div class="filters" id="filters" aria-label="Filter by client"></div>
   </div>
-  <div class="wall" id="wall"></div>
+  <div class="arc" id="arc">
+    <div class="arc__list" id="arcList"></div>
+    <aside class="arc__stage" id="arcStage" aria-label="Preview">
+      <div class="arc__frame"><img id="arcPoster" alt="" /><video id="arcVideo" muted loop playsinline preload="none"></video><span class="arc__count mono" id="arcCount"></span></div>
+      <div class="arc__meta"><span class="mono" id="arcClient"></span><b id="arcRoom"></b><button type="button" class="btn btn--accent" id="arcWatch">Watch full film</button></div>
+    </aside>
+  </div>
   <div class="more__foot">
     <span class="mono" id="moreCount">restaurants, majlis, bedrooms, terraces</span>
     <a class="btn btn--accent" href="https://www.basmaelmogy.com/contact-us" target="_blank" rel="noopener">Book a call</a>
@@ -290,9 +294,9 @@
   </div>
 </div>
 
-<script src="projects.js?v=16"></script>
-<script src="motion.js?v=16"></script>
-<script src="s2.js?v=16"></script>
-<script src="fx.js?v=16"></script>
+<script src="projects.js?v=17"></script>
+<script src="motion.js?v=17"></script>
+<script src="s2.js?v=17"></script>
+<script src="fx.js?v=17"></script>
 </body>
 </html>

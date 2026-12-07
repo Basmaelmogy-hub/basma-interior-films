@@ -134,52 +134,60 @@ $$(".bar__nav a,.bar__contact,.btn,.foot nav a,.lightbox__close").forEach((a) =>
   if (sup) a.appendChild(sup);
 });
 
-/* ---------- archive: the whole body of work as one wall, filterable by client ---------- */
-const wall = $("#wall"), filters = $("#filters"), moreCount = $("#moreCount");
-const clientsWithFilms = SITE.projects.map((p, pi) => ({ p, pi, n: workFilms.filter((f) => f.project === pi).length })).filter((c) => c.n);
+/* ---------- archive: an index of every film, grouped by studio, with a live preview stage ---------- */
+const arcList = $("#arcList"), moreCount = $("#moreCount");
+const clientsWithFilms = SITE.projects.map((p, pi) => ({ p, pi, list: films.map((f, i) => ({ f, i })).filter((x) => x.f.project === pi && !x.f.reel) })).filter((c) => c.list.length);
 const allYears = [...new Set(workFilms.map((f) => f.year).filter(Boolean))].sort();
+const yrSpan = (ys) => ys.length > 1 ? `${ys[0]}–${String(ys[ys.length - 1]).slice(-2)}` : String(ys[0] || "");
 const statLine = $("#moreStats");
-if (statLine) statLine.innerHTML = `<li><b>${stats.films}</b><span class="mono">films delivered</span></li><li><b>${stats.clients}</b><span class="mono">studios &amp; clients</span></li><li><b>${workFilms.length}</b><span class="mono">on show here</span></li><li><b>${allYears.length > 1 ? allYears[0] + "–" + String(allYears[allYears.length - 1]).slice(-2) : allYears[0] || ""}</b><span class="mono">years</span></li>`;
-let wn = 0;
-films.forEach((f, i) => {
-  if (f.reel || !wall) return;
-  const t = document.createElement("button");
-  t.type = "button"; t.className = "tile"; t.dataset.view = "PLAY"; t.dataset.project = f.project; t.dataset.i = i;
-  t.setAttribute("aria-label", `Play ${f.client}, ${f.room}`);
-  t.innerHTML = `<span class="tile__media"><img src="${esc(thumb(f))}" alt="" loading="lazy" width="1080" height="1920"><video data-src="${esc(prev(f))}" muted loop playsinline preload="none"></video></span>
-    <span class="tile__no mono">${pad2(++wn)}</span>${f.featured ? '<em class="tile__tag mono">Featured</em>' : ""}
-    <span class="tile__cap"><b>${esc(f.room)}</b><i class="mono">${esc(f.client)}${f.year ? " · " + esc(f.year) : ""}</i></span>
-    <span class="tile__play" aria-hidden="true"></span>`;
-  wall.appendChild(t);
-  const v = $("video", t);
-  const on = () => { if (reduced || !fine) return; if (!v.getAttribute("src")) v.src = v.dataset.src; t.classList.add("is-playing"); v.play().catch(() => {}); };
-  const off = () => { t.classList.remove("is-playing"); v.pause(); };
-  t.addEventListener("mouseenter", on); t.addEventListener("mouseleave", off);
-  t.addEventListener("focus", on); t.addEventListener("blur", off);
-  t.addEventListener("click", () => openBox(i));
-});
-/* closing tile: the films that are not on the site */
-const unseen = Math.max(0, stats.films - workFilms.length);
-if (wall && unseen) wall.insertAdjacentHTML("beforeend", `<a class="tile tile--more" href="#contact"><span class="tile__big">+${unseen}</span><span class="tile__moretxt">more films delivered for studios and private clients</span><span class="mono tile__morecta">Ask for the full reel →</span></a>`);
+if (statLine) statLine.innerHTML = `<li><b>${stats.films}</b><span class="mono">films delivered</span></li><li><b>${stats.clients}</b><span class="mono">studios &amp; clients</span></li><li><b>${workFilms.length}</b><span class="mono">on show here</span></li><li><b>${yrSpan(allYears)}</b><span class="mono">years</span></li>`;
+let an = 0;
+const order = [];
+if (arcList) {
+  arcList.innerHTML = clientsWithFilms.map(({ p, list }, gi) => {
+    const ys = [...new Set(list.map((x) => x.f.year).filter(Boolean))].sort();
+    return `<section class="arc__group" aria-label="${esc(p.client)}">
+      <header class="arc__ghead"><span class="mono arc__gno">${pad2(gi + 1)}</span><h3>${esc(p.client)}</h3><span class="mono arc__gmeta">${list.length} film${list.length === 1 ? "" : "s"} · ${esc(yrSpan(ys))}</span></header>
+      ${list.map(({ f, i }) => { order.push(i); return `<button type="button" class="arc__row" data-i="${i}" data-view="PLAY">
+        <span class="mono arc__no">${pad2(++an)}</span>
+        <span class="arc__thumb"><img src="${esc(thumb(f))}" alt="" loading="lazy" width="1080" height="1920"></span>
+        <span class="arc__room">${esc(f.room)}${f.featured ? ' <em class="mono">Featured</em>' : ""}</span>
+        <span class="mono arc__kind">Interior film · 9:16</span>
+        <span class="mono arc__yr">${esc(f.year || "")}</span>
+        <span class="arc__go" aria-hidden="true">↗</span>
+      </button>`; }).join("")}
+    </section>`;
+  }).join("") + (Math.max(0, stats.films - workFilms.length) ? `<a class="arc__more" href="#contact"><b>+${stats.films - workFilms.length}</b><span>more films delivered for studios and private clients</span><span class="mono">Ask for the full reel ↗</span></a>` : "");
 
-const setCount = (n, who) => { if (moreCount) moreCount.textContent = `${n} film${n === 1 ? "" : "s"} · ${who}`; };
-if (filters && clientsWithFilms.length > 1) {
-  const chips = [{ label: "All work", pi: -1, n: workFilms.length }, ...clientsWithFilms.map((c) => ({ label: c.p.client, pi: c.pi, n: c.n }))];
-  filters.innerHTML = chips.map((c) => `<button type="button" class="chip${c.pi < 0 ? " is-on" : ""}" data-pi="${c.pi}" aria-pressed="${c.pi < 0}">${esc(c.label)}<sup>${c.n}</sup></button>`).join("");
-  filters.addEventListener("click", (e) => {
-    const b = e.target.closest(".chip"); if (!b) return;
-    const pi = +b.dataset.pi;
-    $$(".chip", filters).forEach((x) => { x.classList.toggle("is-on", x === b); x.setAttribute("aria-pressed", String(x === b)); });
-    wall.classList.add("is-switching");
-    setTimeout(() => {
-      $$(".tile", wall).forEach((t) => (t.hidden = t.classList.contains("tile--more") ? pi >= 0 : (pi >= 0 && +t.dataset.project !== pi)));
-      wall.classList.remove("is-switching");
-    }, 180);
-    const c = clientsWithFilms.find((x) => x.pi === pi);
-    setCount(c ? c.n : workFilms.length, c ? c.p.client : `${clientsWithFilms.length} clients`);
+  const stage = $("#arcStage"), sv = $("#arcVideo"), sp = $("#arcPoster"), sc = $("#arcClient"), sr = $("#arcRoom"), sn = $("#arcCount"), sw = $("#arcWatch");
+  let curI = -1, tmr = 0;
+  const show = (i) => {
+    if (i === curI) return; curI = i;
+    const f = films[i];
+    $$(".arc__row", arcList).forEach((r) => r.classList.toggle("is-on", +r.dataset.i === i));
+    stage.classList.add("is-swap");
+    clearTimeout(tmr);
+    tmr = setTimeout(() => {
+      sp.src = thumb(f); sc.textContent = f.client + (f.year ? " · " + f.year : ""); sr.textContent = f.room;
+      sn.textContent = `${pad2(order.indexOf(i) + 1)} / ${pad2(order.length)}`;
+      sv.pause(); sv.removeAttribute("src");
+      if (!reduced && fine) { sv.src = prev(f); sv.play().catch(() => {}); }
+      stage.classList.remove("is-swap");
+    }, 160);
+  };
+  $$(".arc__row", arcList).forEach((r) => {
+    const i = +r.dataset.i;
+    r.addEventListener("mouseenter", () => fine && show(i));
+    r.addEventListener("focus", () => show(i));
+    r.addEventListener("click", () => openBox(i));
   });
+  sw.addEventListener("click", () => curI >= 0 && openBox(curI));
+  $(".arc__frame", stage).addEventListener("click", () => curI >= 0 && openBox(curI));
+  if (order.length) show(order[0]);
+  /* play the stage only while the archive is on screen */
+  new IntersectionObserver((es) => es.forEach((e) => { if (!fine || reduced) return; if (e.isIntersecting) sv.play().catch(() => {}); else sv.pause(); })).observe(stage);
 }
-setCount(workFilms.length, `${clientsWithFilms.length} clients`);
+if (moreCount) moreCount.textContent = `${workFilms.length} films · ${clientsWithFilms.length} clients`;
 
 /* ---------- lightbox ---------- */
 const box = $("#lightbox"), bv = $("#lightboxVideo"), bc = $("#lightboxClient"), bt = $("#lightboxTitle"), bx = $("#lightboxClose");
@@ -217,7 +225,7 @@ $$("[data-count]").forEach((el) => ioC.observe(el));
 
 /* ---------- reveal observers ---------- */
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: .18 });
-$$(".row,.bc,.tile,[data-spell],.proof__title,.proc__title,.why__title,.book__title,.more__head h2,.feat__title,.step").forEach((el) => io.observe(el));
+$$(".row,.bc,.arc__group,[data-spell],.proof__title,.proc__title,.why__title,.book__title,.more__head h2,.feat__title,.step").forEach((el) => io.observe(el));
 $$(".plus").forEach((ul) => $$("li", ul).forEach((li, i) => li.style.setProperty("--n", i)));
 $$(".bc").forEach((b, i) => (b.style.transitionDelay = (i % 3) * 120 + "ms"));
 
